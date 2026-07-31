@@ -1,0 +1,5142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Venture Lab - L'École des Entrepreneurs. 
+    Le programme entrepreneurial complet pour transformer votre idée en entreprise.">
+    <meta name="keywords" content="entrepreneuriat, startup, business plan, 
+    formation, cours, université, licence">
+    <title>Venture Lab — L'École des Entrepreneurs</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ============================================
+           RESET & VARIABLES
+        ============================================ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6C63FF;
+            --primary-dark: #5A52D5;
+            --primary-light: #8B85FF;
+            --secondary: #FF6584;
+            --accent: #43E97B;
+            --accent-2: #F7971E;
+            --dark: #0A0A1A;
+            --dark-2: #12122A;
+            --dark-3: #1A1A35;
+            --gray-1: #2A2A4A;
+            --gray-2: #3A3A5A;
+            --gray-3: #8888AA;
+            --light: #F8F8FF;
+            --white: #FFFFFF;
+            --gradient-1: linear-gradient(135deg, #6C63FF 0%, #FF6584 100%);
+            --gradient-2: linear-gradient(135deg, #43E97B 0%, #38F9D7 100%);
+            --gradient-3: linear-gradient(135deg, #F7971E 0%, #FFD200 100%);
+            --gradient-4: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-hero: linear-gradient(135deg, 
+                #0A0A1A 0%, #12122A 50%, #1A1A35 100%);
+            --shadow-sm: 0 2px 10px rgba(108, 99, 255, 0.1);
+            --shadow-md: 0 8px 30px rgba(108, 99, 255, 0.2);
+            --shadow-lg: 0 20px 60px rgba(108, 99, 255, 0.3);
+            --shadow-glow: 0 0 40px rgba(108, 99, 255, 0.4);
+            --border-radius: 16px;
+            --border-radius-lg: 24px;
+            --border-radius-xl: 32px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-main: 'Inter', sans-serif;
+            --font-display: 'Space Grotesk', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background: var(--dark);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ============================================
+           SCROLLBAR CUSTOM
+        ============================================ */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark-2);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 3px;
+        }
+
+        /* ============================================
+           NAVIGATION
+        ============================================ */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 0 5%;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(10, 10, 26, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(108, 99, 255, 0.15);
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            background: rgba(10, 10, 26, 0.98);
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .nav-logo-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--gradient-1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .nav-logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nav-logo-title {
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1;
+        }
+
+        .nav-logo-subtitle {
+            font-size: 11px;
+            color: var(--gray-3);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gray-3);
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--white);
+            background: rgba(108, 99, 255, 0.15);
+        }
+
+        .nav-cta {
+            background: var(--gradient-1) !important;
+            color: var(--white) !important;
+            padding: 10px 24px !important;
+            border-radius: 10px !important;
+            font-weight: 600 !important;
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg) !important;
+            background: var(--primary-dark) !important;
+        }
+
+        .nav-hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .nav-hamburger span {
+            width: 24px;
+            height: 2px;
+            background: var(--white);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        /* ============================================
+           PROGRESS BAR
+        ============================================ */
+        .progress-bar {
+            position: fixed;
+            top: 80px;
+            left: 0;
+            height: 3px;
+            background: var(--gradient-1);
+            z-index: 999;
+            transition: width 0.1s linear;
+            width: 0%;
+        }
+
+        /* ============================================
+           HERO SECTION
+        ============================================ */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 120px 5% 80px;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: var(--gradient-hero);
+            z-index: 0;
+        }
+
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(108, 99, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(108, 99, 255, 0.05) 1px, transparent 1px);
+            background-size: 60px 60px;
+            z-index: 1;
+        }
+
+        .hero-orbs {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.15;
+            animation: orbFloat 8s ease-in-out infinite;
+        }
+
+        .orb-1 {
+            width: 600px;
+            height: 600px;
+            background: var(--primary);
+            top: -200px;
+            right: -100px;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            background: var(--secondary);
+            bottom: -100px;
+            left: -100px;
+            animation-delay: -3s;
+        }
+
+        .orb-3 {
+            width: 300px;
+            height: 300px;
+            background: var(--accent);
+            top: 50%;
+            left: 40%;
+            animation-delay: -5s;
+        }
+
+        @keyframes orbFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.05); }
+            66% { transform: translate(-20px, 20px) scale(0.95); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(108, 99, 255, 0.15);
+            border: 1px solid rgba(108, 99, 255, 0.3);
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--primary-light);
+            margin-bottom: 32px;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .hero-badge-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.8); }
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(48px, 6vw, 80px);
+            font-weight: 800;
+            line-height: 1.05;
+            margin-bottom: 24px;
+            animation: fadeInUp 0.6s ease 0.1s both;
+        }
+
+        .hero-title-gradient {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            color: var(--gray-3);
+            line-height: 1.6;
+            margin-bottom: 40px;
+            max-width: 560px;
+            animation: fadeInUp 0.6s ease 0.2s both;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 48px;
+            animation: fadeInUp 0.6s ease 0.3s both;
+        }
+
+        .hero-stat {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hero-stat-number {
+            font-family: var(--font-display);
+            font-size: 32px;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+
+        .hero-stat-label {
+            font-size: 13px;
+            color: var(--gray-3);
+            margin-top: 4px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.6s ease 0.4s both;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 32px;
+            background: var(--gradient-1);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            font-size: 16px;
+            transition: var(--transition);
+            box-shadow: var(--shadow-md);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 32px;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            font-size: 16px;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+            border-color: rgba(108, 99, 255, 0.4);
+        }
+
+        .hero-visual {
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+            animation: fadeInRight 0.8s ease 0.3s both;
+        }
+
+        .hero-card-stack {
+            position: relative;
+            width: 380px;
+            height: 480px;
+        }
+
+        .hero-card {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--border-radius-lg);
+            padding: 28px;
+            transition: var(--transition);
+        }
+
+        .hero-card-main {
+            width: 340px;
+            bottom: 0;
+            left: 0;
+            z-index: 3;
+            animation: cardFloat 6s ease-in-out infinite;
+        }
+
+        .hero-card-back-1 {
+            width: 320px;
+            bottom: 20px;
+            left: 20px;
+            z-index: 2;
+            opacity: 0.6;
+            transform: rotate(3deg);
+        }
+
+        .hero-card-back-2 {
+            width: 300px;
+            bottom: 35px;
+            left: 35px;
+            z-index: 1;
+            opacity: 0.3;
+            transform: rotate(6deg);
+        }
+
+        @keyframes cardFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .hero-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .hero-card-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--gradient-1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .hero-card-title {
+            font-family: var(--font-display);
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .hero-card-subtitle {
+            font-size: 12px;
+            color: var(--gray-3);
+        }
+
+        .hero-card-progress {
+            margin-bottom: 20px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .progress-label span:first-child {
+            color: var(--gray-3);
+        }
+
+        .progress-label span:last-child {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .progress-track {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 1s ease;
+        }
+
+        .progress-fill-1 { 
+            background: var(--gradient-1); 
+            width: 75%; 
+        }
+        .progress-fill-2 { 
+            background: var(--gradient-2); 
+            width: 60%; 
+        }
+        .progress-fill-3 { 
+            background: var(--gradient-3); 
+            width: 45%; 
+        }
+
+        .hero-card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            padding: 6px 12px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .tag-purple {
+            background: rgba(108, 99, 255, 0.2);
+            color: var(--primary-light);
+        }
+
+        .tag-green {
+            background: rgba(67, 233, 123, 0.15);
+            color: var(--accent);
+        }
+
+        .tag-orange {
+            background: rgba(247, 151, 30, 0.15);
+            color: var(--accent-2);
+        }
+
+        .tag-pink {
+            background: rgba(255, 101, 132, 0.15);
+            color: var(--secondary);
+        }
+
+        .floating-badge {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 500;
+            animation: float 4s ease-in-out infinite;
+            z-index: 10;
+        }
+
+        .floating-badge-1 {
+            top: 40px;
+            right: -20px;
+            animation-delay: 0s;
+        }
+
+        .floating-badge-2 {
+            top: 50%;
+            right: -40px;
+            animation-delay: -2s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .floating-badge-icon {
+            font-size: 20px;
+        }
+
+        /* ============================================
+           ANIMATIONS GÉNÉRALES
+        ============================================ */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translate(40px, -50%);
+            }
+            to {
+                opacity: 1;
+                transform: translate(0, -50%);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================================
+           SECTIONS COMMUNES
+        ============================================ */
+        section {
+            padding: 100px 5%;
+        }
+
+        .section-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            background: rgba(108, 99, 255, 0.1);
+            border: 1px solid rgba(108, 99, 255, 0.25);
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--primary-light);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(32px, 4vw, 52px);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .section-title span {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-description {
+            font-size: 18px;
+            color: var(--gray-3);
+            line-height: 1.7;
+            max-width: 600px;
+        }
+
+        .section-header {
+            margin-bottom: 64px;
+        }
+
+        /* ============================================
+           FEATURES / WHY SECTION
+        ============================================ */
+        #why {
+            background: var(--dark-2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #why::before {
+            content: '';
+            position: absolute;
+            top: -200px;
+            right: -200px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(108, 99, 255, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: var(--border-radius-lg);
+            padding: 36px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--gradient-1);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            border-color: rgba(108, 99, 255, 0.4);
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-card:hover::before {
+            opacity: 0.05;
+        }
+
+        .feature-card-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 24px;
+        }
+
+        .feature-icon-1 { background: rgba(108, 99, 255, 0.15); }
+        .feature-icon-2 { background: rgba(255, 101, 132, 0.15); }
+        .feature-icon-3 { background: rgba(67, 233, 123, 0.15); }
+        .feature-icon-4 { background: rgba(247, 151, 30, 0.15); }
+        .feature-icon-5 { background: rgba(56, 249, 215, 0.15); }
+        .feature-icon-6 { background: rgba(118, 75, 162, 0.15); }
+
+        .feature-title {
+            font-family: var(--font-display);
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .feature-desc {
+            font-size: 15px;
+            color: var(--gray-3);
+            line-height: 1.7;
+        }
+
+        .feature-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--primary-light);
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-top: 20px;
+            transition: var(--transition);
+        }
+
+        .feature-link:hover {
+            gap: 10px;
+        }
+
+        /* ============================================
+           CURRICULUM SECTION
+        ============================================ */
+        #curriculum {
+            background: var(--dark);
+        }
+
+        .curriculum-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 48px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 14px;
+            padding: 6px;
+            width: fit-content;
+        }
+
+        .tab-btn {
+            padding: 12px 28px;
+            border-radius: 10px;
+            border: none;
+            background: transparent;
+            color: var(--gray-3);
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font-main);
+        }
+
+        .tab-btn.active {
+            background: var(--gradient-1);
+            color: var(--white);
+            box-shadow: var(--shadow-md);
+        }
+
+        .tab-btn:hover:not(.active) {
+            color: var(--white);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeInUp 0.4s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .module-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: var(--border-radius-lg);
+            padding: 28px;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .module-card:hover {
+            border-color: rgba(108, 99, 255, 0.3);
+            background: rgba(108, 99, 255, 0.05);
+            transform: translateY(-4px);
+        }
+
+        .module-card.expanded {
+            border-color: rgba(108, 99, 255, 0.4);
+            background: rgba(108, 99, 255, 0.08);
+        }
+
+        .module-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .module-number {
+            min-width: 44px;
+            height: 44px;
+            background: var(--gradient-1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 16px;
+            font-weight: 800;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .module-info {
+            flex: 1;
+        }
+
+        .module-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--primary-light);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .module-title {
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .module-meta {
+            display: flex;
+            gap: 16px;
+        }
+
+        .module-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: var(--gray-3);
+        }
+
+        .module-toggle {
+            color: var(--gray-3);
+            font-size: 18px;
+            transition: var(--transition);
+            min-width: 24px;
+        }
+
+        .module-card.expanded .module-toggle {
+            transform: rotate(180deg);
+            color: var(--primary-light);
+        }
+
+        .module-content {
+            display: none;
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .module-card.expanded .module-content {
+            display: block;
+        }
+
+        .module-chapters {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .module-chapter {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .chapter-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: rgba(108, 99, 255, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            min-width: 28px;
+            margin-top: 1px;
+        }
+
+        .chapter-info {
+            flex: 1;
+        }
+
+        .chapter-title {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .chapter-topics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .topic-chip {
+            padding: 3px 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 100px;
+            font-size: 12px;
+            color: var(--gray-3);
+        }
+
+        .module-exercises {
+            margin-top: 20px;
+            padding: 16px;
+            background: rgba(67, 233, 123, 0.05);
+            border: 1px solid rgba(67, 233, 123, 0.15);
+            border-radius: 12px;
+        }
+
+        .module-exercises-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .exercise-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .exercise-item {
+            font-size: 13px;
+            color: var(--gray-3);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .exercise-item::before {
+            content: '→';
+            color: var(--accent);
+        }
+
+        /* ============================================
+           TOOLS SECTION
+        ============================================ */
+        #tools {
+            background: var(--dark-2);
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .tool-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: var(--border-radius);
+            padding: 28px 24px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .tool-card:hover {
+            border-color: rgba(108, 99, 255, 0.3);
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .tool-icon {
+            font-size: 40px;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .tool-name {
+            font-family: var(--font-display);
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .tool-desc {
+            font-size: 13px;
+            color: var(--gray-3);
+            line-height: 1.6;
+        }
+
+        .tool-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-top: 12px;
+        }
+
+        .badge-beginner {
+            background: rgba(67, 233, 123, 0.15);
+            color: var(--accent);
+        }
+
+        .badge-intermediate {
+            background: rgba(247, 151, 30, 0.15);
+            color: var(--accent-2);
+        }
+
+        /* ============================================
+           DELIVERABLES SECTION
+        ============================================ */
+        #deliverables {
+            background: var(--dark);
+        }
+
+        .deliverables-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: start;
+        }
+
+        .deliverables-visual {
+            position: sticky;
+            top: 100px;
+        }
+
+        .deliverable-timeline {
+            position: relative;
+            padding-left: 32px;
+        }
+
+        .deliverable-timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, 
+                var(--primary), var(--secondary), var(--accent));
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 28px;
+            animation: fadeInUp 0.4s ease;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -28px;
+            top: 12px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            border: 3px solid var(--dark);
+            box-shadow: 0 0 10px rgba(108, 99, 255, 0.5);
+        }
+
+        .timeline-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            transition: var(--transition);
+        }
+
+        .timeline-card:hover {
+            border-color: rgba(108, 99, 255, 0.3);
+            background: rgba(108, 99, 255, 0.05);
+        }
+
+        .timeline-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .timeline-type {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 100px;
+        }
+
+        .type-individual {
+            background: rgba(108, 99, 255, 0.15);
+            color: var(--primary-light);
+        }
+
+        .type-group {
+            background: rgba(67, 233, 123, 0.15);
+            color: var(--accent);
+        }
+
+        .type-final {
+            background: rgba(247, 151, 30, 0.15);
+            color: var(--accent-2);
+        }
+
+        .timeline-score {
+            font-family: var(--font-display);
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--gray-3);
+        }
+
+        .timeline-title {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .timeline-semester {
+            font-size: 12px;
+            color: var(--gray-3);
+        }
+
+        /* ============================================
+           SKILLS SECTION
+        ============================================ */
+        #skills {
+            background: var(--dark-2);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: var(--border-radius);
+            padding: 24px;
+            transition: var(--transition);
+        }
+
+        .skill-card:hover {
+            border-color: rgba(108, 99, 255, 0.3);
+            transform: translateY(-4px);
+        }
+
+        .skill-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .skill-name {
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skill-icon {
+            font-size: 20px;
+        }
+
+        .skill-level {
+            font-family: var(--font-display);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .skill-stars {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 12px;
+        }
+
+        .star {
+            font-size: 14px;
+        }
+
+        .star.filled {
+            color: var(--accent-2);
+        }
+
+        .star.empty {
+            color: rgba(255, 255, 255, 0.15);
+        }
+
+        .skill-bar {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .skill-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 0%;
+        }
+
+        /* ============================================
+           TESTIMONIALS / CASES SECTION
+        ============================================ */
+        #cases {
+            background: var(--dark);
+        }
+
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .case-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: var(--border-radius-lg);
+            padding: 32px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .case-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-1);
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .case-card:hover {
+            border-color: rgba(108, 99, 255, 0.3);
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .case-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .case-quote {
+            font-size: 40px;
+            color: var(--primary);
+            opacity: 0.4;
+            line-height: 1;
+            margin-bottom: 16px;
+            font-family: Georgia, serif;
+        }
+
+        .case-type {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .case-title {
+            font-family: var(--font-display);
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .case-desc {
+            font-size: 14px;
+            color: var(--gray-3);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .case-lessons {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .case-lesson {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--gray-3);
+        }
+
+        .case-lesson-icon {
+            color: var(--accent);
+            font-size: 12px;
+        }
+
+        /* ============================================
+           FAQ SECTION
+        ============================================ */
+        #faq {
+            background: var(--dark-2);
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: var(--border-radius);
+            margin-bottom: 16px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .faq-item:hover {
+            border-color: rgba(108, 99, 255, 0.3);
+        }
+
+        .faq-item.open {
+            border-color: rgba(108, 99, 255, 0.4);
+            background: rgba(108, 99, 255, 0.05);
+        }
+
+        .faq-question {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 24px;
+            cursor: pointer;
+            gap: 20px;
+        }
+
+        .faq-question-text {
+            font-size: 16px;
+            font-weight: 600;
+            flex: 1;
+        }
+
+        .faq-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: rgba(108, 99, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-light);
+            font-size: 16px;
+            transition: var(--transition);
+            min-width: 32px;
+        }
+
+        .faq-item.open .faq-icon {
+            transform: rotate(45deg);
+            background: var(--gradient-1);
+            color: var(--white);
+        }
+
+        .faq-answer {
+            display: none;
+            padding: 0 24px 24px;
+            font-size: 15px;
+            color: var(--gray-3);
+            line-height: 1.8;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .faq-item.open .faq-answer {
+            display: block;
+        }
+
+        /* ============================================
+           CTA SECTION
+        ============================================ */
+        #cta {
+            background: var(--dark);
+            padding: 100px 5%;
+        }
+
+        .cta-container {
+            background: linear-gradient(135deg, 
+                rgba(108, 99, 255, 0.15) 0%, 
+                rgba(255, 101, 132, 0.1) 100%);
+            border: 1px solid rgba(108, 99, 255, 0.25);
+            border-radius: var(--border-radius-xl);
+            padding: 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-container::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(108, 99, 255, 0.2) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .cta-container::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            left: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 101, 132, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-emoji {
+            font-size: 64px;
+            margin-bottom: 24px;
+            display: block;
+        }
+
+        .cta-title {
+            font-family: var(--font-display);
+            font-size: clamp(32px, 4vw, 52px);
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .cta-desc {
+            font-size: 18px;
+            color: var(--gray-3);
+            max-width: 520px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+        }
+
+        .cta-actions {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-features {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-top: 48px;
+            flex-wrap: wrap;
+        }
+
+        .cta-feature {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--gray-3);
+        }
+
+        .cta-feature-icon {
+            color: var(--accent);
+        }
+
+        /* ============================================
+           FOOTER
+        ============================================ */
+        footer {
+            background: var(--dark-2);
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 60px 5% 32px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .footer-brand-desc {
+            font-size: 15px;
+            color: var(--gray-3);
+            line-height: 1.7;
+            margin: 16px 0 24px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-3);
+            text-decoration: none;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .social-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        .footer-title {
+            font-family: var(--font-display);
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a {
+            color: var(--gray-3);
+            text-decoration: none;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-light);
+            padding-left: 4px;
+        }
+
+        .footer-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 32px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-copy {
+            font-size: 14px;
+            color: var(--gray-3);
+        }
+
+        .footer-love {
+            font-size: 14px;
+            color: var(--gray-3);
+        }
+
+        .footer-love span {
+            color: var(--secondary);
+        }
+
+        /* ============================================
+           MOBILE MENU
+        ============================================ */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 10, 26, 0.98);
+            backdrop-filter: blur(20px);
+            z-index: 999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 32px;
+        }
+
+        .mobile-menu.open {
+            display: flex;
+        }
+
+        .mobile-menu-close {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .mobile-menu a {
+            font-family: var(--font-display);
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .mobile-menu a:hover {
+            color: var(--primary-light);
+        }
+
+        /* ============================================
+           COURSE INFO BANNER
+        ============================================ */
+        .info-banner {
+            background: rgba(108, 99, 255, 0.08);
+            border-top: 1px solid rgba(108, 99, 255, 0.15);
+            border-bottom: 1px solid rgba(108, 99, 255, 0.15);
+            padding: 20px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 48px;
+            overflow: hidden;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+        }
+
+        .info-icon {
+            color: var(--primary-light);
+            font-size: 18px;
+        }
+
+        .info-text {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .info-text strong {
+            color: var(--white);
+        }
+
+        .info-text span {
+            color: var(--gray-3);
+        }
+
+        /* ============================================
+           BACK TO TOP
+        ============================================ */
+        .back-to-top {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            width: 48px;
+            height: 48px;
+            background: var(--gradient-1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 18px;
+            text-decoration: none;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(20px);
+            z-index: 100;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* ============================================
+           NOTIFICATION TOAST
+        ============================================ */
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            right: 32px;
+            background: var(--dark-3);
+            border: 1px solid rgba(108, 99, 255, 0.3);
+            border-radius: var(--border-radius);
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            z-index: 1001;
+            transform: translateX(200px);
+            opacity: 0;
+            transition: var(--transition);
+            max-width: 320px;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .toast-icon {
+            font-size: 20px;
+        }
+
+        /* ============================================
+           RESPONSIVE
+        ============================================ */
+        @media (max-width: 1200px) {
+            .hero-visual {
+                display: none;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .tools-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .nav-links {
+                display: none;
+            }
+
+            .nav-hamburger {
+                display: flex;
+            }
+
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .deliverables-container {
+                grid-template-columns: 1fr;
+            }
+
+            .deliverables-visual {
+                position: relative;
+                top: 0;
+            }
+
+            .cases-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-container {
+                padding: 48px 32px;
+            }
+
+            .info-banner {
+                flex-wrap: wrap;
+                gap: 24px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            section {
+                padding: 64px 5%;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tools-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero-stats {
+                gap: 24px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .curriculum-tabs {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .tab-btn {
+                text-align: center;
+            }
+
+            .cta-container {
+                padding: 40px 24px;
+            }
+        }
+
+        /* ============================================
+           UTILITY CLASSES
+        ============================================ */
+        .text-gradient {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .text-gradient-2 {
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .text-gradient-3 {
+            background: var(--gradient-3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(to right, 
+                transparent, rgba(108, 99, 255, 0.3), transparent);
+            margin: 0 5%;
+        }
+
+        /* Counter animation */
+        .counter {
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============================================
+         PROGRESS BAR
+    ============================================ -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- ============================================
+         NAVIGATION
+    ============================================ -->
+    <nav id="navbar">
+        <a href="#hero" class="nav-logo">
+            <div class="nav-logo-icon">🚀</div>
+            <div class="nav-logo-text">
+                <span class="nav-logo-title">Venture Lab</span>
+                <span class="nav-logo-subtitle">L'École des Entrepreneurs</span>
+            </div>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="#why">Pourquoi nous</a></li>
+            <li><a href="#curriculum">Programme</a></li>
+            <li><a href="#tools">Outils</a></li>
+            <li><a href="#deliverables">Livrables</a></li>
+            <li><a href="#skills">Compétences</a></li>
+            <li><a href="#cases">Cas pratiques</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#cta" class="nav-cta">Commencer →</a></li>
+        </ul>
+
+        <div class="nav-hamburger" id="hamburger" 
+             onclick="toggleMobileMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="mobile-menu-close" 
+                onclick="toggleMobileMenu()">✕</button>
+        <a href="#why" onclick="toggleMobileMenu()">Pourquoi nous</a>
+        <a href="#curriculum" onclick="toggleMobileMenu()">Programme</a>
+        <a href="#tools" onclick="toggleMobileMenu()">Outils</a>
+        <a href="#deliverables" onclick="toggleMobileMenu()">Livrables</a>
+        <a href="#skills" onclick="toggleMobileMenu()">Compétences</a>
+        <a href="#faq" onclick="toggleMobileMenu()">FAQ</a>
+        <a href="#cta" onclick="toggleMobileMenu()">Commencer →</a>
+    </div>
+
+    <!-- ============================================
+         HERO SECTION
+    ============================================ -->
+    <section id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-grid"></div>
+        <div class="hero-orbs">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+        </div>
+
+        <div class="hero-content">
+            <div class="hero-badge">
+                <div class="hero-badge-dot"></div>
+                Programme 2025 · 2ème Licence · 2 Semestres
+            </div>
+
+            <h1 class="hero-title">
+                Forge ton<br>
+                <span class="hero-title-gradient">Venture Lab</span><br>
+                entrepreneurial
+            </h1>
+
+            <p class="hero-subtitle">
+                De l'idée brute au projet financé. 
+                Le programme entrepreneurial le plus complet, 
+                ancré dans la réalité, propulsé par l'IA.
+            </p>
+
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="hero-stat-number counter" 
+                          data-target="14">0</span>
+                    <span class="hero-stat-label">Modules</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number counter" 
+                          data-target="18">0</span>
+                    <span class="hero-stat-label">Livrables</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number counter" 
+                          data-target="30">0</span>
+                    <span class="hero-stat-label">Semaines</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number counter" 
+                          data-target="100">0</span>
+                    <span class="hero-stat-label">% Pratique</span>
+                </div>
+            </div>
+
+            <div class="hero-actions">
+                <a href="#curriculum" class="btn-primary">
+                    <i class="fas fa-rocket"></i>
+                    Voir le programme
+                </a>
+                <a href="#why" class="btn-secondary">
+                    <i class="fas fa-play"></i>
+                    Découvrir le cours
+                </a>
+            </div>
+        </div>
+
+        <!-- Hero Visual Card -->
+        <div class="hero-visual">
+            <div class="hero-card-stack">
+                <div class="hero-card hero-card-back-2"></div>
+                <div class="hero-card hero-card-back-1"></div>
+                <div class="hero-card hero-card-main">
+                    <div class="hero-card-header">
+                        <div class="hero-card-icon">📊</div>
+                        <div>
+                            <div class="hero-card-title">
+                                Business Model Canvas
+                            </div>
+                            <div class="hero-card-subtitle">
+                                Projet Semestre 1
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero-card-progress">
+                        <div class="progress-label">
+                            <span>Proposition de valeur</span>
+                            <span>75%</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill progress-fill-1"></div>
+                        </div>
+                    </div>
+
+                    <div class="hero-card-progress">
+                        <div class="progress-label">
+                            <span>Segments clients</span>
+                            <span>60%</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill progress-fill-2"></div>
+                        </div>
+                    </div>
+
+                    <div class="hero-card-progress">
+                        <div class="progress-label">
+                            <span>Sources de revenus</span>
+                            <span>45%</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill progress-fill-3"></div>
+                        </div>
+                    </div>
+
+                    <div class="hero-card-tags">
+                        <span class="tag tag-purple">BMC</span>
+                        <span class="tag tag-green">Lean Startup</span>
+                        <span class="tag tag-orange">Design Thinking</span>
+                        <span class="tag tag-pink">MVP</span>
+                    </div>
+                </div>
+
+                <!-- Floating badges -->
+                <div class="floating-badge floating-badge-1">
+                    <span class="floating-badge-icon">🎯</span>
+                    <div>
+                        <div style="font-size:13px;font-weight:700">
+                            Pitch Final
+                        </div>
+                        <div style="font-size:12px;color:var(--gray-3)">
+                            Devant jury pro
+                        </div>
+                    </div>
+                </div>
+
+                <div class="floating-badge floating-badge-2">
+                    <span class="floating-badge-icon">🤖</span>
+                    <div>
+                        <div style="font-size:13px;font-weight:700">
+                            IA intégrée
+                        </div>
+                        <div style="font-size:12px;color:var(--gray-3)">
+                            ChatGPT · Canva AI
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         INFO BANNER
+    ============================================ -->
+    <div class="info-banner">
+        <div class="info-item">
+            <i class="fas fa-graduation-cap info-icon"></i>
+            <span class="info-text">
+                <strong>Niveau</strong> 
+                <span>· 2ème Licence</span>
+            </span>
+        </div>
+        <div class="info-item">
+            <i class="fas fa-clock info-icon"></i>
+            <span class="info-text">
+                <strong>90h</strong> 
+                <span>· Cours + TD</span>
+            </span>
+        </div>
+        <div class="info-item">
+            <i class="fas fa-award info-icon"></i>
+            <span class="info-text">
+                <strong>12 crédits</strong> 
+                <span>· ECTS</span>
+            </span>
+        </div>
+        <div class="info-item">
+            <i class="fas fa-users info-icon"></i>
+            <span class="info-text">
+                <strong>Groupes</strong> 
+                <span>· 4-5 étudiants</span>
+            </span>
+        </div>
+        <div class="info-item">
+            <i class="fas fa-language info-icon"></i>
+            <span class="info-text">
+                <strong>Français</strong> 
+                <span>· Présentiel</span>
+            </span>
+        </div>
+        <div class="info-item">
+            <i class="fas fa-robot info-icon"></i>
+            <span class="info-text">
+                <strong>IA</strong> 
+                <span>· Inclus</span>
+            </span>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ============================================
+         WHY SECTION
+    ============================================ -->
+    <section id="why">
+        <div class="section-header reveal">
+            <div class="section-badge">
+                <i class="fas fa-star"></i>
+                Pourquoi Venture Lab
+            </div>
+            <h2 class="section-title">
+                Un cours qui vous prépare<br>
+                au <span>monde réel</span>
+            </h2>
+            <p class="section-description">
+                Pas de théorie creuse. Pas de cas fictifs. 
+                Des méthodes éprouvées, des outils actuels 
+                et une pédagogie ancrée dans la réalité entrepreneuriale 
+                d'aujourd'hui.
+            </p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card reveal">
+                <div class="feature-card-content">
+                    <div class="feature-icon feature-icon-1">🎯</div>
+                    <h3 class="feature-title">100% Pratique</h3>
+                    <p class="feature-desc">
+                        Chaque module combine théorie rigoureuse 
+                        et exercices terrain. Vous interviewez 
+                        de vrais clients, analysez de vrais marchés, 
+                        construisez de vrais projets.
+                    </p>
+                    <a href="#curriculum" class="feature-link">
+                        Voir les exercices 
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="feature-card reveal">
+                <div class="feature-card-content">
+                    <div class="feature-icon feature-icon-2">🤖</div>
+                    <h3 class="feature-title">IA & Outils Modernes</h3>
+                    <p class="feature-desc">
+                        ChatGPT, Canva, Miro, Notion : 
+                        vous maîtrisez les outils numériques 
+                        des entrepreneurs les plus performants 
+                        du monde.
+                    </p>
+                    <a href="#tools" class="feature-link">
+                        Voir les outils 
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="feature-card reveal">
+                <div class="feature-card-content">
+                    <div class="feature-icon feature-icon-3">🌍</div>
+                    <h3 class="feature-title">Cas Réels Internationaux</h3>
+                    <p class="feature-desc">
+                        Airbnb, Netflix, Uber, Grameen Bank, 
+                        startups africaines locales : 
+                        vous analysez des entreprises qui 
+                        ont changé le monde.
+                    </p>
+                    <a href="#cases" class="feature-link">
+                        Voir les cas 
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="feature-card reveal">
+                <div class="feature-card-content">
+                    <div class="feature-icon feature-icon-4">🏆</div>
+                    <h3 class="feature-title">Jury Professionnel</h3>
+                    <p class="feature-desc">
+                        Votre soutenance finale se déroule 
+                        devant un jury composé d'enseignants, 
+                        d'entrepreneurs et d'investisseurs réels.
+                    </p>
+                    <a href="#deliverables" class="feature-link">
+                        Voir la soutenance 
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="feature-card reveal">
+                <div class="feature-card-content">
+                    <div class="feature-icon feature-icon-5">🧠</div>
+                    <h3 class="feature-title">Design Thinking & Lean</h3>
+                    <p class="feature-desc">
+                        Les méthodes des meilleurs incubateurs 
+                        mondiaux : Design Thinking, Lean Startup, 
+                        Business Model Canvas, Value Proposition Canvas.
+                    </p>
+                    <a href="#curriculum" class="feature-link">
+                        Voir les méthodes 
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="feature-card reveal">
+                <div class="feature-card-content">
+                    <div class="feature-icon feature-icon-6">📄</div>
+                    <h3 class="feature-title">Business Plan Complet</h3>
+                    <p class="feature-desc">
+                        À la fin des 2 semestres, vous produisez 
+                        un Business Plan professionnel de 
+                        20 à 30 pages — prêt pour de vrais 
+                        investisseurs.
+                    </p>
+                    <a href="#deliverables" class="feature-link">
+                        Voir les livrables 
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ============================================
+         CURRICULUM SECTION
+    ============================================ -->
+    <section id="curriculum">
+        <div class="section-header reveal">
+            <div class="section-badge">
+                <i class="fas fa-book-open"></i>
+                Programme complet
+            </div>
+            <h2 class="section-title">
+                14 Modules · <span>2 Semestres</span>
+            </h2>
+            <p class="section-description">
+                Un parcours progressif et cohérent, 
+                de la génération d'idées jusqu'à la présentation 
+                devant investisseurs.
+            </p>
+        </div>
+
+        <div class="curriculum-tabs reveal">
+            <button class="tab-btn active" 
+                    onclick="switchTab('s1')">
+                🌱 Semestre 1
+            </button>
+            <button class="tab-btn" 
+                    onclick="switchTab('s2')">
+                🚀 Semestre 2
+            </button>
+        </div>
+
+        <!-- SEMESTRE 1 -->
+        <div class="tab-content active" id="tab-s1">
+            <div class="modules-grid">
+
+                <!-- Module 1 -->
+                <div class="module-card" 
+                     onclick="toggleModule(this)">
+                    <div class="module-header">
+                        <div class="module-number">01</div>
+                        <div class="module-info">
+                            <div class="module-label">
+                                Module 1 · Semaines 1-2
+                            </div>
+                            <h3 class="module-title">
+                                Introduction à l'Entrepreneuriat
+                            </h3>
+                            <div class="module-meta">
+                                <span class="module-meta-item">
+                                    <i class="fas fa-book"></i> 
+                                    1 chapitre
+                                </span>
+                                <span class="module-meta-item">
+                                    <i class="fas fa-laptop"></i> 
+                                    2 exercices
+                                </span>
+                                <span class="module-meta-item">
+                                    <i class="fas fa-file"></i> 
+                                    1 devoir
+                                </span>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down module-toggle"></i>
+                    </div>
+                    <div class="module-content">
+                        <ul class="module-chapters">
+                            <li class="module-chapter">
+                                <div class="chapter-icon">📖</div>
+                                <div class="chapter-info">
+                                    <div class="chapter-title">
+                                        Chapitre 1 : 
+                                        Comprendre l'Entrepreneuriat
+                                    </div>
+                                    <div class="chapter-topics">
+                                        <span class="topic-chip">
+                                            Définition & évolution
+                                        </span>
+                                        <span class="topic-chip">
+                                            Types d'entrepreneuriat
+                                        </span>
+                                        <span class="topic-chip">
+                                            Écosystème
+                                        </span>
+                                        <span class="topic-chip">
+                                            Tendances IA & Green
+                                        </span>
+                                        <span class="topic-chip">
+                                            Schumpeter
+                                        </span>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                        <div class="module-exercises">
+                            <div class="module-exercises-title">
+                                <i class="fas fa-pencil-alt"></i>
+                                Exercices & Travaux
+                            </div>
+                            <ul class="exercise-list">
+                                <li class="exercise-item">
+                                    Carte de l'écosystème local 
+                                    (45 min · binômes)
+                                </li>
+                                <li class="exercise-item">
+                                    Débat : Entrepreneur vs Salarié 
+                                    (35 min)
+                                </li>
+                                <li class="exercise-item">
+                                    📝 Devoir : Portrait d'entrepreneur 
+                                    (individuel · /20)
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 2 -->
+                <div class="module-card" 
+                     onclick="toggleModule(this)">
+                    <div class="module-header">
+                        <div class="module-number">02</div>
+                        <div class="module-info">
+                            <div class="module-label">
+                                Module 2 · Semaines 3-4
+                            </div>
+                            <h3 class="module-title">L'Entrepreneur</h3>
+                            <div class="module-meta">
+                                <span class="module-meta-item">
+                                    <i class="fas fa-book"></i> 
+                                    2 chapitres
+                                </span>
+                                <span class="module-meta-item">
+                                    <i class="fas fa-laptop"></i> 
+                                    3 exercices
+                                </span>
+                                <span class="module-meta-item">
+                                    <i class="fas fa-file"></i> 
+                                    2 devoirs
+                                </span>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down module-toggle"></i>
+                    </div>
+                    <div class="module-content">
+                        <ul class="module-chapters">
+                            <li class="module-chapter">
+                                <div class="chapter-icon">💡</div>
+                                <div class="chapter-info">
+                                    <div class="chapter-title">
+                                        Ch. 2 : Le Profil Entrepreneurial
+                                    </div>
+                                    <div class="chapter-topics">
+                                        <span class="topic-chip">
+                                            EntreComp
+                                        </span>
+                                        <span class="topic-chip">
+                                            Leadership
+                                        </span>
+                                        <span class="topic-chip">
+                                            Créativité
+                                        </span>
+                                        <span class="topic-chip">
+                                            Gestion du risque
+                                        </span>
+                                        <span class="topic-chip">
+                                            Intelligence émotionnelle
+                                        </span>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="module-chapter">
+                                <div class="chapter-icon">🧠</div>
+                                <div class="chapter-info">
+                                    <div class="chapter-title">
+                                        Ch. 3 : Esprit Entrepreneurial
+                                    </div>
+                                    <div class="chapter-topics">
+                                        <span class="topic-chip">
+                                            Design Thinking
+                                        </span>
+                                        <span class="topic-chip">
+                                            Résolution de problèmes
+                                        </span>
+                                        <span class="topic-chip">
+                                            Travail collaboratif
+                                        </span>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                        <div class="module-exercises">
+                            <div class="module-exercises-title">
+                                <i class="fas fa-pencil-alt"></i>
+                                Exercices & Travaux
+                            </div>
+                            <ul class="exercise-list">
+                                <li class="exercise-item">
+                                    Radar des compétences 
+                                    (50 min · individuel)
+                                </li>
+                                <li class="exercise-item">
+                                    Design Thinking Express 
+                                    (1h · groupes)
+                                </li>
+                                <li class="exercise-item">
+                                    📝 Devoir : Mon profil entrepreneurial 
+                                    (individuel · /20)
+                                </li>
+                                <li class="exercise-item">
+                                    📝 Devoir groupe : Design Thinking 
+                                    appliqué (/20)
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 3 -->
+                <div class="module-card" 
+                     onclick="toggleModule(this)">
+                    <div class="module-header">
+                        <div class="module-number">03</div>
+                        <div class="module-info">
+                            <div class="module-label">
+                                Module 3 · Semaines 5-7
+                            </div>
+                            <h3 class="module-title">
+                                L'Idée d'Entreprise
+                            </h3>
+                            <div class="module-meta">
+                                <span class="module-meta-item">
+                                    <i class="fas fa-book"></i> 
+                                    2 chapitres
+                                </span>
+                                <span class="module-meta-item">
+                                    <i class="fas fa-laptop"></i> 
+                                    4 exercices
+                                </span>
+                                <span class="module-meta-item">
+                                    <i class="fas fa-file"></i> 
+                                    2 devoirs
+                                </span>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down module-toggle"></i>
+                    </div>
+                    <div class="module-content">
+                        <ul class="module-chapters">
+                            <li class="module-chapter">
+                                <div class="chapter-icon">💡</div>
+                                <div class="chapter-info">
+                                    <div class="chapter-title">
+                                        Ch. 4 : Génération des Idées
+                                    </div>
+                                    <div class="chapter-topics">
+                                        <span class="topic-chip">
+                                            Brainstorming
+                                        </span>
+                                        <span class="topic-chip">SCAMPER</span>
+                                        <span class="topic-chip">
+                                            Carte mentale
+                                        </span>
+                                        <span class="topic-chip">Benchmark</span>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="module-chapter">
+                                <div class="chapter-icon">🎯</div>
+                                <div class="chapter-info">
+                                    <div class="chapter-title">
+                                        Ch. 5 : Identifier les Opportunités
+                                    </div>
+                                    <div class="chapter-topics">
+                                        <span class="topic-chip">
+                                            Opportunité vs Idée
+                                        </span>
+                                        <span class="topic-chip">PESTEL</span>
+                                        <span class="topic-chip">SWOT</span>
+                                        <span class="topic-chip">Innovation</span>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                        <div class="module-exercises">
+                            <div class="module-exercises-title">
+                                <i class="fas fa-pencil-alt"></i>
+                                Exercices & Travaux
+                            </div>
+                            <ul class="exercise-list">
+                                <li class="exercise-item">
+                                    SCAMPER Challenge (35 min)
+                                </li>
+                                <li class="exercise-item">
+                                    Carnet des frustrations (20 min)
+                                </li>
+                                <li class="exercise-item">
+                                    Opportunité ou Mirage ? (40 min)
+                                </li>
+                                <li class="exercise-item">
+                                    📝 Devoir : Carnet d'idées 7 jours 
+                                    (individuel · /20)
+                                </li>
+                                <li class="exercise-item">
+                                    📝 Devoir groupe : PESTEL + SWOT 
+                                    (/20)
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 4 -->
+                <div class="module-card" 
+                     onclick="toggleModule(this)">
+                    <div class="module-header">
+                        <div class="module-number">04</div>
+                        <div class="module-info">
+                            <div class="module-label">
+                                Module 4 · Semaines 8-9
+                            </div>
+                            <h3 class="module-title">
+                                Validation de l'Idée
+                            </h3>
+                            <div class="module-meta">
+                                <span class="module-meta-item">
+                                    <i class="fas fa-book"></i> 
+                                    1 chapitre
+                                </span>
+                                <span class="module-meta-item">
+                                    <i class="fas fa-laptop"></i> 
+                                    2 exercices
+                                </span>
+                                <span class="module-meta-item">
+                                    <i class="fas fa-file"></i> 
+                                    1 devoir
+                                </span>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down module-toggle"></i>
+                    </div>
+                    <div class="module-content">
+                        <ul class="module-chapters">
+                            <li class="module-chapter">
+                                <div class="chapter-icon">✅</div>
+                                <div class="chapter-info">
+                                    <div class="chapter-title">
+                                        Ch. 6 : Validation du Marché
+                                    </div>
+                                    <div class="chapter-topics">
+                                        <span class="topic-chip">
+                                            Proposition de valeur
+                                        </span>
+                                        <span class="topic-chip">Persona</span>
+                                        <span class="topic-chip">
+                                            Customer Journey
+                                        </span>
+                                        <span class="topic-chip">MVP</span>
+                                        <span class="topic-chip">
+                                            Lean Startup
+                                        </span>
+                                        <span class="topic-chip">
+                                            Mom Test
+                                        </span>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                        <div class="module-exercises">
+                            <div class="module-exercises-title">
+                                <i class="fas fa-pencil-alt"></i>
+                                Exercices & Travaux
+                            </div>
+                            <ul class="exercise-list">
+                                <li class="exercise-item">
+                                    Construire son Persona (20 min)
+                                </li>
+                                <li class="exercise-item">
+                                    Simulation d'interview client 
+                                    (binômes · Mom Test)
+                                </li>
+                                <li class="exercise-item">
+                                    📝 Devoir groupe : Validation terrain 
+                                    (5 interviews · /20)
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 5 -->
+                <div class="module-card" 
+                     onclick="toggleModule(this)">
+                    <div class="module-header">
+                        <div class="module-number">05</div>
+                        <div class="module-info">
+                            <div class="module-label">
+                                Module 5 · Semaines 10-12
+                            </div>
+                            <h3 class="module-title">Étude de Marché</h3>
+                            <div class="module-meta">
+                                <span class="module-meta-item">
+                                    <i class="fas fa-book"></i> 
+                                    1 chapitre
+                                </span>
+                                <span class="module-meta-item">
+                                    <i class="fas fa-laptop"></i> 
+                                    2 exercices
+                                </span>
+                                <span class="module-meta-item">
+                                    <i class="fas fa-file"></i> 
+                                    1 devoir
+                                </span>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down module-toggle"></i>
+                    </div>
+                    <div class="module-content">
+                        <ul class="module-chapters">
+                            <li class="module-chapter">
+                                <div class="chapter-icon">📊</div>
+                                <div class="chapter-info">
+                                    <div class="chapter-title">
+                                        Ch. 7 : Réaliser une Étude 
+                                        de Marché
+                                    </div>
+                                    <div class="chapter-topics">
+                                        <span class="topic-chip">
+                                            Données primaires/secondaires
+                                        </span>
+                                        <span class="topic-chip">
+                                            Questionnaire
+                                        </span>
+                                        <span class="topic-chip">
+                                            Analyse concurrentielle
+                                        </span>
+                                        <span class="topic-chip">
+                                            Segmentation
+                                        </span>
+                                        <span class="topic-chip">
+                                            Positionnement
+                                        </span>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                        <div class="module-exercises">
+                            <div class="module-exercises-title">
+                                <i class="fas fa-pencil-alt"></i>
+                                Exercices & Travaux
+                            </div>
+                            <ul class="exercise-list">
+                                <li class="exercise-item">
+                                    Construire un questionnaire 
+                                    (30 min · équipe)
+                                </li>
+                                <li class="exercise-item">
+                                    Critique croisée des questionnaires
+                                </li>
+                                <li class="exercise-item">
+                                    📝 Devoir groupe : Mini étude 
+                                    de marché (30 répondants · /20)
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 6 -->
+                <div class="module-card" 
+                     onclick="toggleModule(this)">
+                    <div class="module-header">
+                        <div class="module-number">06</div>
+                        <div class="module-info">
+                            <div class="module-label">
+                                Module 6 · Semaines 13-14
+                            </div>
+                            <h3 class="module-title">Business Model</h3>
+                            <div class="module-meta">
+                                <span class="module-meta-item">
+                                    <i class="fas fa-book"></i> 
+                                    1 chapitre
+                                </span>
+                                <span class="module-meta-item">
+                                    <i class="fas fa-laptop"></i> 
+                                    2 exercices
+                                </span>
+                                <span class="module-meta-item">
+                                    <i class="fas fa-file"></i> 
+                                    1 devoir
+                                </span>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down module-toggle"></i>
+                    </div>
+                    <div class="module-content">
+                        <ul class="module-chapters">
+                            <li class="module-chapter">
+                                <div class="chapter-icon">🖼️</div>
+                                <div class="chapter-info">
+                                    <div class="chapter-title">
+                                        Ch. 8 : Business Model Canvas
+                                    </div>
+                                    <div class="chapter-topics">
+                                        <span class="topic-chip">
+                                            Les 9 blocs du BMC
+                                        </span>
+                                        <span class="topic-chip">VPC</span>
+                                        <span class="topic-chip">
+                                            Cas Netflix
+                                        </span>
+                                        <span class="topic-chip">
+                                            Cas Spotify
+                                        </span>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                        <div class="module-exercises">
+                            <div class="module-exercises-title">
+                                <i class="fas fa-pencil-alt"></i>
+                                Exercices & Travaux
+                            </div>
+                            <ul class="exercise-list">
+                                <li class="exercise-item">
+                                    Reverse BMC — Décrypter un BMC 
+                                    existant (30 min)
+                                </li>
+                                <li class="exercise-item">
+                                    BMC Battle — 2 groupes, 1 idée 
+                                    (30 min)
+                                </li>
+                                <li class="exercise-item">
+                                    📝 Devoir groupe : BMC + VPC 
+                                    complets (/20)
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- S1 Project Banner -->
+            <div style="
+                margin-top: 32px;
+                padding: 32px;
+                background: linear-gradient(135deg, 
+                    rgba(108, 99, 255, 0.15) 0%, 
+                    rgba(255, 101, 132, 0.1) 100%);
+                border: 1px solid rgba(108, 99, 255, 0.3);
+                border-radius: var(--border-radius-lg);
+                text-align: center;">
+                <div style="font-size: 48px; margin-bottom: 16px;">🏆</div>
+                <h3 style="
+                    font-family: var(--font-display); 
+                    font-size: 24px; 
+                    font-weight: 800;
+                    margin-bottom: 12px;">
+                    Projet Final Semestre 1
+                </h3>
+                <p style="color: var(--gray-3); margin-bottom: 24px;">
+                    Pitch de 5 minutes devant la classe · BMC + VPC complets 
+                    · Étude de marché · Validation terrain
+                </p>
+                <div style="
+                    display: flex; 
+                    justify-content: center; 
+                    gap: 24px; 
+                    flex-wrap: wrap;">
+                    <div class="tag tag-purple">Semaine 15</div>
+                    <div class="tag tag-green">Noté sur 100</div>
+                    <div class="tag tag-orange">Groupes 4-5</div>
+                    <div class="tag tag-pink">Pitch 5 min</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEMESTRE 2 -->
+        <div class="tab-content" id="tab-s2">
+            <div class="modules-grid">
+
+                <!-- Module 7 -->
+                <div class="module-card" 
+                     onclick="toggleModule(this)">
+                    <div class="module-header">
+                        <div class="module-number">07</div>
+                        <div class="module-info">
+                            <div class="module-label">
+                                Module 7 · Semaines 1-2
+                            </div>
+                            <h3 class="module-title">
+                                Marketing Entrepreneurial
+                            </h3>
+                            <div class="module-meta">
+                                <span class="module-meta-item">
+                                    <i class="fas fa-book"></i> 
+                                    1 chapitre
+                                </span>
+                                <span class="module-meta-item">
+                                    <i class="fas fa-laptop"></i> 
+                                    2 exercices
+                                </span>
+                                <span class="module-meta-item">
+                                    <i class="fas fa-file"></i> 
+                                    1 devoir
+                                </span>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down module-toggle"></i>
+                    </div>
+                    <div class="module-content">
+                        <ul class="module-chapters">
+                            <li class="module-chapter">
+                                <div class="chapter-icon">📣</div>
+                                <div class="chapter-info">
+                                    <div class="chapter-title">
+                                        Ch. 9 : Marketing Stratégique
+                                    </div>
+                                    <div class="chapter-topics">
+                                        <span class="topic-chip">
+                                            7P Marketing Mix
+                                        </span>
+                                        <span class="topic-chip">
+                                            Marketing digital
+                                        </span>
+                                        <span class="topic-chip">Branding</span>
+                                        <span class="topic-chip">
+                                            Réseaux sociaux
+                                        </span>
+                                        <span class="topic-chip">
+                                            Fidélisation
+                                        </span>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                        <div class="module-exercises">
+                            <div class="module-exercises-title">
+                                <i class="fas fa-pencil-alt"></i>
+                                Exercices & Travaux
+                            </div>
+                            <ul class="exercise-list">
+                                <li class="exercise-item">
+                                    Marketing Mix Express (30 min)
+                                </li>
+                                <li class="exercise-item">
+                                    Créer un post viral (vote collectif)
+                                </li>
+                                <li class="exercise-item">
+                                    📝 Plan marketing digital + 
+                                    calendrier éditorial (/20)
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 8 -->
+                <div class="module-card" 
+                     onclick="toggleModule(this)">
+                    <div class="module-header">
+                        <div class="module-number">08</div>
+                        <div class="module-info">
+                            <div class="module-label">
+                                Module 8 · Semaines 3-4
+                            </div>
+                            <h3 class="module-title">Gestion Financière</h3>
+                            <div class="module-meta">
+                                <span class="module-meta-item">
+                                    <i class="fas fa-book"></i> 
+                                    1 chapitre
+                                </span>
+                                <span class="module-meta-item">
+                                    <i class="fas fa-laptop"></i> 
+                                    1 exercice
+                                </span>
+                                <span class="module-meta-item">
+                                    <i class="fas fa-file"></i> 
+                                    1 devoir
+                                </span>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down module-toggle"></i>
+                    </div>
+                    <div class="module-content">
+                        <ul class="module-chapters">
+                            <li class="module-chapter">
+                                <div class="chapter-icon">💰</div>
+                                <div class="chapter-info">
+                                    <div class="chapter-title">
+                                        Ch. 10 : Les Bases Financières
+                                    </div>
+                                    <div class="chapter-topics">
+                                        <span class="topic-chip">
+                                            Coûts fixes/variables
+                                        </span>
+                                        <span class="topic-chip">
+                                            Prix de revient
+                                        </span>
+                                        <span class="topic-chip">
+                                            Seuil de rentabilité
+                                        </span>
+                                        <span class="topic-chip">
+                                            Plan de trésorerie
+                                        </span>
+                                        <span class="topic-chip">
+                                            Prévisions 3 ans
+                                        </span>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                        <div class="module-exercises">
+                            <div class="module-exercises-title">
+                                <i class="fas fa-pencil-alt"></i>
+                                Exercices & Travaux
+                            </div>
+                            <ul class="exercise-list">
+                                <li class="exercise-item">
+                                    Simulateur de rentabilité 
+                                    (Excel · 45 min)
+                                </li>
+                                <li class="exercise-item">
+                                    📝 Tableaux financiers prévisionnels 
+                                    (3 ans · /20)
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 9 -->
+                <div class="module-card" 
+                     onclick="toggleModule(this)">
+                    <div class="module-header">
+                        <div class="module-number">09</div>
+                        <div class="module-info">
+                            <div class="module-label">
+                                Module 9 · Semaines 5-6
+                            </div>
+                            <h3 class="module-title">Financement</h3>
+                            <div class="module-meta">
+                                <span class="module-meta-item">
+                                    <i class="fas fa-book"></i> 
+                                    1 chapitre
+                                </span>
+                                <span class="module-meta-item">
+                                    <i class="fas fa-laptop"></i> 
+                                    1 exercice
+                                </span>
+                                <span class="module-meta-item">
+                                    <i class="fas fa-file"></i> 
+                                    1 devoir
+                                </span>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down module-toggle"></i>
+                    </div>
+                    <div class="module-content">
+                        <ul class="module-chapters">
+                            <li class="module-chapter">
+                                <div class="chapter-icon">🏦</div>
+                                <div class="chapter-info">
+                                    <div class="chapter-title">
+                                        Ch. 11 : Sources de Financement
+                                    </div>
+                                    <div class="chapter-topics">
+                                        <span class="topic-chip">
+                                            Business Angels
+                                        </span>
+                                        <span class="topic-chip">
+                                            Capital-risque
+                                        </span>
+                                        <span class="topic-chip">
+                                            Crowdfunding
+                                        </span>
+                                        <span class="topic-chip">
+                                            Incubateurs
+                                        </span>
+                                        <span class="topic-chip">
+                                            Subventions
+                                        </span>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                        <div class="module-exercises">
+                            <div class="module-exercises-title">
+                                <i class="fas fa-pencil-alt"></i>
+                                Exercices & Travaux
+                            </div>
+                            <ul class="exercise-list">
+                                <li class="exercise-item">
+                                    Simulation Shark Tank / Dragons' Den 
+                                    (3 min pitch)
+                                </li>
+                                <li class="exercise-item">
+                                    📝 Stratégie de financement 
+                                    complète (/20)
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 10 -->
+                <div class="module-card" 
+                     onclick="toggleModule(this)">
+                    <div class="module-header">
+                        <div class="module-number">10</div>
+                        <div class="module-info">
+                            <div class="module-label">
+                                Module 10 · Semaines 7-8
+                            </div>
+                            <h3 class="module-title">Aspects Juridiques</h3>
+                            <div class="module-meta">
+                                <span class="module-meta-item">
+                                    <i class="fas fa-book"></i> 
+                                    1 chapitre
+                                </span>
+                                <span class="module-meta-item">
+                                    <i class="fas fa-laptop"></i> 
+                                    1 exercice
+                                </span>
+                                <span class="module-meta-item">
+                                    <i class="fas fa-file"></i> 
+                                    1 devoir
+                                </span>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down module-toggle"></i>
+                    </div>
+                    <div class="module-content">
+                        <ul class="module-chapters">
+                            <li class="module-chapter">
+                                <div class="chapter-icon">⚖️</div>
+                                <div class="chapter-info">
+                                    <div class="chapter-title">
+                                        Ch. 12 : Création Juridique
+                                    </div>
+                                    <div class="chapter-topics">
+                                        <span class="topic-chip">
+                                            Statuts juridiques
+                                        </span>
+                                        <span class="topic-chip">
+                                            Fiscalité
+                                        </span>
+                                        <span class="topic-chip">
+                                            Propriété intellectuelle
+                                        </span>
+                                        <span class="topic-chip">Brevets</span>
+                                        <span class="topic-chip">Marques</span>
+                                        <span class="topic-chip">RGPD</span>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                        <div class="module-exercises">
+                            <div class="module-exercises-title">
+                                <i class="fas fa-pencil-alt"></i>
+                                Exercices & Travaux
+                            </div>
+                            <ul class="exercise-list">
+                                <li class="exercise-item">
+                                    Quel statut pour mon projet ? 
+                                    (4 profils analysés)
+                                </li>
+                                <li class="exercise-item">
+                                    📝 Fiche juridique individuelle (/20)
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 11 -->
+                <div class="module-card" 
+                     onclick="toggleModule(this)">
+                    <div class="module-header">
+                        <div class="module-number">11</div>
+                        <div class="module-info">
+                            <div class="module-label">
+                                Module 11 · Semaines 9-10
+                            </div>
+                            <h3 class="module-title">
+                                Management de Projet
+                            </h3>
+                            <div class="module-meta">
+                                <span class="module-meta-item">
+                                    <i class="fas fa-book"></i> 
+                                    1 chapitre
+                                </span>
+                                <span class="module-meta-item">
+                                    <i class="fas fa-laptop"></i> 
+                                    1 exercice
+                                </span>
+                                <span class="module-meta-item">
+                                    <i class="fas fa-file"></i> 
+                                    1 devoir
+                                </span>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down module-toggle"></i>
+                    </div>
+                    <div class="module-content">
+                        <ul class="module-chapters">
+                            <li class="module-chapter">
+                                <div class="chapter-icon">⚙️</div>
+                                <div class="chapter-info">
+                                    <div class="chapter-title">
+                                        Ch. 13 : Organiser son Entreprise
+                                    </div>
+                                    <div class="chapter-topics">
+                                        <span class="topic-chip">Agile</span>
+                                        <span class="topic-chip">Scrum</span>
+                                        <span class="topic-chip">Kanban</span>
+                                        <span class="topic-chip">
+                                            Gestion des risques
+                                        </span>
+                                        <span class="topic-chip">RSE</span>
+                                        <span class="topic-chip">
+                                            Développement durable
+                                        </span>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                        <div class="module-exercises">
+                            <div class="module-exercises-title">
+                                <i class="fas fa-pencil-alt"></i>
+                                Exercices & Travaux
+                            </div>
+                            <ul class="exercise-list">
+                                <li class="exercise-item">
+                                    Scrum Sprint simulé (1h · tableau 
+                                    Kanban)
+                                </li>
+                                <li class="exercise-item">
+                                    📝 Plan opérationnel + Gantt + 
+                                    risques (/20)
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 12 -->
+                <div class="module-card" 
+                     onclick="toggleModule(this)">
+                    <div class="module-header">
+                        <div class="module-number">12</div>
+                        <div class="module-info">
+                            <div class="module-label">
+                                Module 12 · Semaines 11-12
+                            </div>
+                            <h3 class="module-title">Le Business Plan</h3>
+                            <div class="module-meta">
+                                <span class="module-meta-item">
+                                    <i class="fas fa-book"></i> 
+                                    1 chapitre
+                                </span>
+                                <span class="module-meta-item">
+                                    <i class="fas fa-laptop"></i> 
+                                    1 exercice
+                                </span>
+                                <span class="module-meta-item">
+                                    <i class="fas fa-file"></i> 
+                                    1 devoir
+                                </span>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down module-toggle"></i>
+                    </div>
+                    <div class="module-content">
+                        <ul class="module-chapters">
+                            <li class="module-chapter">
+                                <div class="chapter-icon">📄</div>
+                                <div class="chapter-info">
+                                    <div class="chapter-title">
+                                        Ch. 14 : Élaborer un Business Plan
+                                    </div>
+                                    <div class="chapter-topics">
+                                        <span class="topic-chip">
+                                            Résumé exécutif
+                                        </span>
+                                        <span class="topic-chip">
+                                            Plan marketing
+                                        </span>
+                                        <span class="topic-chip">
+                                            Plan opérationnel
+                                        </span>
+                                        <span class="topic-chip">
+                                            Plan financier
+                                        </span>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                        <div class="module-exercises">
+                            <div class="module-exercises-title">
+                                <i class="fas fa-pencil-alt"></i>
+                                Exercices & Travaux
+                            </div>
+                            <ul class="exercise-list">
+                                <li class="exercise-item">
+                                    Résumé exécutif Express (20 min · 
+                                    critique croisée)
+                                </li>
+                                <li class="exercise-item">
+                                    📝 Business Plan complet 
+                                    (20-30 pages · /20)
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 13 -->
+                <div class="module-card" 
+                     onclick="toggleModule(this)">
+                    <div class="module-header">
+                        <div class="module-number">13</div>
+                        <div class="module-info">
+                            <div class="module-label">
+                                Module 13 · Semaines 13-14
+                            </div>
+                            <h3 class="module-title">
+                                Communication & Pitch
+                            </h3>
+                            <div class="module-meta">
+                                <span class="module-meta-item">
+                                    <i class="fas fa-book"></i> 
+                                    1 chapitre
+                                </span>
+                                <span class="module-meta-item">
+                                    <i class="fas fa-laptop"></i> 
+                                    2 exercices
+                                </span>
+                                <span class="module-meta-item">
+                                    <i class="fas fa-file"></i> 
+                                    1 devoir
+                                </span>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down module-toggle"></i>
+                    </div>
+                    <div class="module-content">
+                        <ul class="module-chapters">
+                            <li class="module-chapter">
+                                <div class="chapter-icon">🎤</div>
+                                <div class="chapter-info">
+                                    <div class="chapter-title">
+                                        Ch. 15 : Pitch & Levée de Fonds
+                                    </div>
+                                    <div class="chapter-topics">
+                                        <span class="topic-chip">
+                                            Elevator Pitch
+                                        </span>
+                                        <span class="topic-chip">
+                                            Pitch Deck 10 slides
+                                        </span>
+                                        <span class="topic-chip">
+                                            Storytelling
+                                        </span>
+                                        <span class="topic-chip">
+                                            Négociation
+                                        </span>
+                                        <span class="topic-chip">
+                                            Gestion objections
+                                        </span>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                        <div class="module-exercises">
+                            <div class="module-exercises-title">
+                                <i class="fas fa-pencil-alt"></i>
+                                Exercices & Travaux
+                            </div>
+                            <ul class="exercise-list">
+                                <li class="exercise-item">
+                                    Elevator Pitch Challenge 
+                                    (60 secondes · sans support)
+                                </li>
+                                <li class="exercise-item">
+                                    Gestion des objections 
+                                    (investisseur difficile)
+                                </li>
+                                <li class="exercise-item">
+                                    📝 Pitch Deck professionnel 
+                                    (10 slides · Canva · /20)
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 14 -->
+                <div class="module-card" 
+                     onclick="toggleModule(this)">
+                    <div class="module-header">
+                        <div class="module-number">14</div>
+                        <div class="module-info">
+                            <div class="module-label">
+                                Module 14 · Semaine 14
+                            </div>
+                            <h3 class="module-title">Études de Cas</h3>
+                            <div class="module-meta">
+                                <span class="module-meta-item">
+                                    <i class="fas fa-book"></i> 
+                                    1 chapitre
+                                </span>
+                                <span class="module-meta-item">
+                                    <i class="fas fa-laptop"></i> 
+                                    1 exercice
+                                </span>
+                                <span class="module-meta-item">
+                                    <i class="fas fa-file"></i> 
+                                    1 devoir
+                                </span>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down module-toggle"></i>
+                    </div>
+                    <div class="module-content">
+                        <ul class="module-chapters">
+                            <li class="module-chapter">
+                                <div class="chapter-icon">🔍</div>
+                                <div class="chapter-info">
+                                    <div class="chapter-title">
+                                        Ch. 16 : Études de Cas
+                                    </div>
+                                    <div class="chapter-topics">
+                                        <span class="topic-chip">Kodak</span>
+                                        <span class="topic-chip">WhatsApp</span>
+                                        <span class="topic-chip">M-Pesa</span>
+                                        <span class="topic-chip">Theranos</span>
+                                        <span class="topic-chip">
+                                            Startups locales
+                                        </span>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                        <div class="module-exercises">
+                            <div class="module-exercises-title">
+                                <i class="fas fa-pencil-alt"></i>
+                                Exercices & Travaux
+                            </div>
+                            <ul class="exercise-list">
+                                <li class="exercise-item">
+                                    Case Cracker : diagnostiquer 
+                                    une entreprise en crise (1h)
+                                </li>
+                                <li class="exercise-item">
+                                    📝 Analyse critique d'un échec 
+                                    entrepreneurial (individuel · /20)
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- S2 Project Banner -->
+            <div style="
+                margin-top: 32px;
+                padding: 32px;
+                background: linear-gradient(135deg, 
+                    rgba(67, 233, 123, 0.1) 0%, 
+                    rgba(56, 249, 215, 0.08) 100%);
+                border: 1px solid rgba(67, 233, 123, 0.25);
+                border-radius: var(--border-radius-lg);
+                text-align: center;">
+                <div style="font-size: 48px; margin-bottom: 16px;">🎓</div>
+                <h3 style="
+                    font-family: var(--font-display); 
+                    font-size: 24px; 
+                    font-weight: 800;
+                    margin-bottom: 12px;">
+                    Soutenance Finale devant Jury Professionnel
+                </h3>
+                <p style="color: var(--gray-3); margin-bottom: 24px;">
+                    15 min de présentation · 10 min de questions · 
+                    Jury d'enseignants + entrepreneurs + investisseurs
+                </p>
+                <div style="
+                    display: flex; 
+                    justify-content: center; 
+                    gap: 24px; 
+                    flex-wrap: wrap;">
+                    <div class="tag tag-purple">Semaine 15</div>
+                    <div class="tag tag-green">Noté sur 100</div>
+                    <div class="tag tag-orange">Jury pro</div>
+                    <div class="tag tag-pink">
+                        Business Plan 20-30p
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ============================================
+         TOOLS SECTION
+    ============================================ -->
+    <section id="tools">
+        <div class="section-header reveal">
+            <div class="section-badge">
+                <i class="fas fa-tools"></i>
+                Outils & Technologies
+            </div>
+            <h2 class="section-title">
+                Les outils des<br>
+                <span>entrepreneurs modernes</span>
+            </h2>
+            <p class="section-description">
+                Vous maîtrisez les outils numériques 
+                incontournables de l'entrepreneuriat 
+                d'aujourd'hui — de l'IA générative 
+                aux outils de gestion de projet.
+            </p>
+        </div>
+
+        <div class="tools-grid reveal">
+            <div class="tool-card">
+                <span class="tool-icon">🤖</span>
+                <h3 class="tool-name">ChatGPT / IA</h3>
+                <p class="tool-desc">
+                    Idéation, rédaction du résumé exécutif, 
+                    simulation d'interviews clients, 
+                    analyse de marché
+                </p>
+                <span class="tool-badge badge-beginner">Débutant</span>
+            </div>
+
+            <div class="tool-card">
+                <span class="tool-icon">🎨</span>
+                <h3 class="tool-name">Canva</h3>
+                <p class="tool-desc">
+                    Pitch Deck professionnel, BMC visuel, 
+                    contenus marketing, 
+                    identité de marque
+                </p>
+                <span class="tool-badge badge-beginner">Débutant</span>
+            </div>
+
+            <div class="tool-card">
+                <span class="tool-icon">🗺️</span>
+                <h3 class="tool-name">Miro</h3>
+                <p class="tool-desc">
+                    Design Thinking collaboratif, 
+                    carte mentale, 
+                    tableau Kanban, 
+                    ateliers d'idéation
+                </p>
+                <span class="tool-badge badge-beginner">Débutant</span>
+            </div>
+
+            <div class="tool-card">
+                <span class="tool-icon">📊</span>
+                <h3 class="tool-name">Google Sheets</h3>
+                <p class="tool-desc">
+                    Prévisions financières, 
+                    seuil de rentabilité, 
+                    plan de trésorerie, 
+                    analyse de sensibilité
+                </p>
+                <span class="tool-badge badge-intermediate">
+                    Intermédiaire
+                </span>
+            </div>
+
+            <div class="tool-card">
+                <span class="tool-icon">📝</span>
+                <h3 class="tool-name">Google Forms</h3>
+                <p class="tool-desc">
+                    Questionnaires d'étude de marché, 
+                    collecte de données terrain, 
+                    analyse des résultats
+                </p>
+                <span class="tool-badge badge-beginner">Débutant</span>
+            </div>
+
+            <div class="tool-card">
+                <span class="tool-icon">📋</span>
+                <h3 class="tool-name">Notion</h3>
+                <p class="tool-desc">
+                    Gestion de projet entrepreneurial, 
+                    rédaction collaborative 
+                    du Business Plan
+                </p>
+                <span class="tool-badge badge-beginner">Débutant</span>
+            </div>
+
+            <div class="tool-card">
+                <span class="tool-icon">📈</span>
+                <h3 class="tool-name">Google Trends</h3>
+                <p class="tool-desc">
+                    Analyse des tendances de marché, 
+                    identification d'opportunités, 
+                    veille sectorielle
+                </p>
+                <span class="tool-badge badge-beginner">Débutant</span>
+            </div>
+
+            <div class="tool-card">
+                <span class="tool-icon">💼</span>
+                <h3 class="tool-name">LinkedIn</h3>
+                <p class="tool-desc">
+                    Veille entrepreneuriale, 
+                    networking étudiant, 
+                    benchmark concurrentiel
+                </p>
+                <span class="tool-badge badge-intermediate">
+                    Intermédiaire
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ============================================
+         DELIVERABLES SECTION
+    ============================================ -->
+    <section id="deliverables">
+        <div class="section-header reveal">
+            <div class="section-badge">
+                <i class="fas fa-tasks"></i>
+                Livrables & Évaluation
+            </div>
+            <h2 class="section-title">
+                18 Livrables pour<br>
+                <span>prouver votre valeur</span>
+            </h2>
+            <p class="section-description">
+                Chaque livrable est une répétition du réel. 
+                Vous constituez un dossier entrepreneurial 
+                complet que vous présentez à de vrais 
+                investisseurs.
+            </p>
+        </div>
+
+        <div class="deliverables-container reveal">
+            <div>
+                <h3 style="
+                    font-family: var(--font-display);
+                    font-size: 22px;
+                    font-weight: 700;
+                    margin-bottom: 28px;
+                    color: var(--primary-light);">
+                    📘 Semestre 1
+                </h3>
+                <div class="deliverable-timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-header">
+                                <span class="timeline-type 
+                                             type-individual">
+                                    Individuel
+                                </span>
+                                <span class="timeline-score">/20</span>
+                            </div>
+                            <div class="timeline-title">
+                                Portrait d'entrepreneur
+                            </div>
+                            <div class="timeline-semester">
+                                Module 1 · Semaine 2
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-header">
+                                <span class="timeline-type 
+                                             type-individual">
+                                    Individuel
+                                </span>
+                                <span class="timeline-score">/20</span>
+                            </div>
+                            <div class="timeline-title">
+                                Mon profil entrepreneurial
+                            </div>
+                            <div class="timeline-semester">
+                                Module 2 · Semaine 4
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-header">
+                                <span class="timeline-type type-group">
+                                    Groupe
+                                </span>
+                                <span class="timeline-score">/20</span>
+                            </div>
+                            <div class="timeline-title">
+                                Design Thinking appliqué
+                            </div>
+                            <div class="timeline-semester">
+                                Module 2 · Semaine 5
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-header">
+                                <span class="timeline-type 
+                                             type-individual">
+                                    Individuel
+                                </span>
+                                <span class="timeline-score">/20</span>
+                            </div>
+                            <div class="timeline-title">
+                                Carnet d'idées — 7 jours
+                            </div>
+                            <div class="timeline-semester">
+                                Module 3 · Semaine 7
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-header">
+                                <span class="timeline-type type-group">
+                                    Groupe
+                                </span>
+                                <span class="timeline-score">/20</span>
+                            </div>
+                            <div class="timeline-title">
+                                Analyse PESTEL + SWOT
+                            </div>
+                            <div class="timeline-semester">
+                                Module 3 · Semaine 7
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-header">
+                                <span class="timeline-type type-group">
+                                    Groupe
+                                </span>
+                                <span class="timeline-score">/20</span>
+                            </div>
+                            <div class="timeline-title">
+                                Validation terrain — 5 interviews
+                            </div>
+                            <div class="timeline-semester">
+                                Module 4 · Semaine 9
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-header">
+                                <span class="timeline-type type-group">
+                                    Groupe
+                                </span>
+                                <span class="timeline-score">/20</span>
+                            </div>
+                            <div class="timeline-title">
+                                Mini étude de marché
+                            </div>
+                            <div class="timeline-semester">
+                                Module 5 · Semaine 12
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-header">
+                                <span class="timeline-type type-group">
+                                    Groupe
+                                </span>
+                                <span class="timeline-score">/20</span>
+                            </div>
+                            <div class="timeline-title">
+                                BMC + VPC complets
+                            </div>
+                            <div class="timeline-semester">
+                                Module 6 · Semaine 14
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot" 
+                             style="background: var(--accent-2); 
+                                    box-shadow: 0 0 10px 
+                                    rgba(247,151,30,0.5);">
+                        </div>
+                        <div class="timeline-card" style="
+                            border-color: rgba(247,151,30,0.3);
+                            background: rgba(247,151,30,0.05);">
+                            <div class="timeline-header">
+                                <span class="timeline-type type-final">
+                                    🏆 FINAL
+                                </span>
+                                <span class="timeline-score 
+                                             text-gradient-3">
+                                    /100
+                                </span>
+                            </div>
+                            <div class="timeline-title">
+                                Projet S1 + Pitch 5 min
+                            </div>
+                            <div class="timeline-semester">
+                                Semaine 15 · Devant la classe
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h3 style="
+                    font-family: var(--font-display);
+                    font-size: 22px;
+                    font-weight: 700;
+                    margin-bottom: 28px;
+                    color: var(--accent);">
+                    📗 Semestre 2
+                </h3>
+                <div class="deliverable-timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-header">
+                                <span class="timeline-type type-group">
+                                    Groupe
+                                </span>
+                                <span class="timeline-score">/20</span>
+                            </div>
+                            <div class="timeline-title">
+                                Plan marketing digital
+                            </div>
+                            <div class="timeline-semester">
+                                Module 7 · Semaine 2
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-header">
+                                <span class="timeline-type type-group">
+                                    Groupe
+                                </span>
+                                <span class="timeline-score">/20</span>
+                            </div>
+                            <div class="timeline-title">
+                                Tableaux financiers prévisionnels
+                            </div>
+                            <div class="timeline-semester">
+                                Module 8 · Semaine 4
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-header">
+                                <span class="timeline-type type-group">
+                                    Groupe
+                                </span>
+                                <span class="timeline-score">/20</span>
+                            </div>
+                            <div class="timeline-title">
+                                Stratégie de financement
+                            </div>
+                            <div class="timeline-semester">
+                                Module 9 · Semaine 6
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-header">
+                                <span class="timeline-type 
+                                             type-individual">
+                                    Individuel
+                                </span>
+                                <span class="timeline-score">/20</span>
+                            </div>
+                            <div class="timeline-title">
+                                Fiche juridique du projet
+                            </div>
+                            <div class="timeline-semester">
+                                Module 10 · Semaine 8
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-header">
+                                <span class="timeline-type type-group">
+                                    Groupe
+                                </span>
+                                <span class="timeline-score">/20</span>
+                            </div>
+                            <div class="timeline-title">
+                                Plan opérationnel + risques
+                            </div>
+                            <div class="timeline-semester">
+                                Module 11 · Semaine 10
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-header">
+                                <span class="timeline-type type-group">
+                                    Groupe
+                                </span>
+                                <span class="timeline-score">/20</span>
+                            </div>
+                            <div class="timeline-title">
+                                Business Plan complet (20-30p)
+                            </div>
+                            <div class="timeline-semester">
+                                Module 12 · Semaine 12
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-header">
+                                <span class="timeline-type type-group">
+                                    Groupe
+                                </span>
+                                <span class="timeline-score">/20</span>
+                            </div>
+                            <div class="timeline-title">
+                                Pitch Deck 10 slides (Canva)
+                            </div>
+                            <div class="timeline-semester">
+                                Module 13 · Semaine 14
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-header">
+                                <span class="timeline-type 
+                                             type-individual">
+                                    Individuel
+                                </span>
+                                <span class="timeline-score">/20</span>
+                            </div>
+                            <div class="timeline-title">
+                                Analyse d'un échec entrepreneurial
+                            </div>
+                            <div class="timeline-semester">
+                                Module 14 · Semaine 14
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot" 
+                             style="background: var(--accent); 
+                                    box-shadow: 0 0 10px 
+                                    rgba(67,233,123,0.5);">
+                        </div>
+                        <div class="timeline-card" style="
+                            border-color: rgba(67,233,123,0.3);
+                            background: rgba(67,233,123,0.05);">
+                            <div class="timeline-header">
+                                <span class="timeline-type type-final">
+                                    🎓 SOUTENANCE
+                                </span>
+                                <span class="timeline-score 
+                                             text-gradient-2">
+                                    /100
+                                </span>
+                            </div>
+                            <div class="timeline-title">
+                                Soutenance finale devant jury
+                            </div>
+                            <div class="timeline-semester">
+                                Semaine 15 · Jury professionnel
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ============================================
+         SKILLS SECTION
+    ============================================ -->
+    <section id="skills">
+        <div class="section-header reveal">
+            <div class="section-badge">
+                <i class="fas fa-chart-line"></i>
+                Compétences développées
+            </div>
+            <h2 class="section-title">
+                Ce que vous serez<br>
+                <span>capable de faire</span>
+            </h2>
+            <p class="section-description">
+                10 compétences entrepreneuriales 
+                concrètes et mesurables — 
+                recherchées par les recruteurs, 
+                les investisseurs et les incubateurs.
+            </p>
+        </div>
+
+        <div class="skills-grid reveal">
+            <div class="skill-card">
+                <div class="skill-header">
+                    <div class="skill-name">
+                        <span class="skill-icon">🔍</span>
+                        Identifier une opportunité
+                    </div>
+                    <div class="skill-level text-gradient">Expert</div>
+                </div>
+                <div class="skill-stars">
+                    <span class="star filled">★</span>
+                    <span class="star filled">★</span>
+                    <span class="star filled">★</span>
+                    <span class="star filled">★</span>
+                    <span class="star filled">★</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-fill" 
+                         data-width="95"
+                         style="background: var(--gradient-1);">
+                    </div>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-header">
+                    <div class="skill-name">
+                        <span class="skill-icon">💡</span>
+                        Valider une idée de business
+                    </div>
+                    <div class="skill-level text-gradient">Expert</div>
+                </div>
+                <div class="skill-stars">
+                    <span class="star filled">★</span>
+                    <span class="star filled">★</span>
+                    <span class="star filled">★</span>
+                    <span class="star filled">★</span>
+                    <span class="star filled">★</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-fill" 
+                         data-width="95"
+                         style="background: var(--gradient-1);">
+                    </div>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-header">
+                    <div class="skill-name">
+                        <span class="skill-icon">📊</span>
+                        Réaliser une étude de marché
+                    </div>
+                    <div class="skill-level" 
+                         style="color: var(--accent-2);">
+                        Avancé
+                    </div>
+                </div>
+                <div class="skill-stars">
+                    <span class="star filled">★</span>
+                    <span class="star filled">★</span>
+                    <span class="star filled">★</span>
+                    <span class="star filled">★</span>
+                    <span class="star empty">★</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-fill" 
+                         data-width="80"
+                         style="background: var(--gradient-3);">
+                    </div>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-header">
+                    <div class="skill-name">
+                        <span class="skill-icon">🖼️</span>
+                        Construire un BMC
+                    </div>
+                    <div class="skill-level text-gradient">Expert</div>
+                </div>
+                <div class="skill-stars">
+                    <span class="star filled">★</span>
+                    <span class="star filled">★</span>
+                    <span class="star filled">★</span>
+                    <span class="star filled">★</span>
+                    <span class="star filled">★</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-fill" 
+                         data-width="95"
+                         style="background: var(--gradient-1);">
+                    </div>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-header">
+                    <div class="skill-name">
+                        <span class="skill-icon">📣</span>
+                        Stratégie marketing digitale
+                    </div>
+                    <div class="skill-level" 
+                         style="color: var(--accent-2);">
+                        Avancé
+                    </div>
+                </div>
+                <div class="skill-stars">
+                    <span class="star filled">★</span>
+                    <span class="star filled">★</span>
+                    <span class="star filled">★</span>
+                    <span class="star filled">★</span>
+                    <span class="star empty">★</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-fill" 
+                         data-width="80"
+                         style="background: var(--gradient-3);">
+                    </div>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-header">
+                    <div class="skill-name">
+                        <span class="skill-icon">💰</span>
+                        Prévisions financières
+                    </div>
+                    <div class="skill-level" 
+                         style="color: var(--accent-2);">
+                        Avancé
+                    </div>
+                </div>
+                <div class="skill-stars">
+                    <span class="star filled">★</span>
+                    <span class="star filled">★</span>
+                    <span class="star filled">★</span>
+                    <span class="star filled">★</span>
+                    <span class="star empty">★</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-fill" 
+                         data-width="80"
+                         style="background: var(--gradient-3);">
+                    </div>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-header">
+                    <div class="skill-name">
+                        <span class="skill-icon">📄</span>
+                        Rédiger un Business Plan
+                    </div>
+                    <div class="skill-level text-gradient">Expert</div>
+                </div>
+                <div class="skill-stars">
+                    <span class="star filled">★</span>
+                    <span class="star filled">★</span>
+                    <span class="star filled">★</span>
+                    <span class="star filled">★</span>
+                    <span class="star filled">★</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-fill" 
+                         data-width="95"
+                         style="background: var(--gradient-1);">
+                    </div>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-header">
+                    <div class="skill-name">
+                        <span class="skill-icon">🎤</span>
+                        Pitcher devant investisseurs
+                    </div>
+                    <div class="skill-level text-gradient">Expert</div>
+                </div>
+                <div class="skill-stars">
+                    <span class="star filled">★</span>
+                    <span class="star filled">★</span>
+                    <span class="star filled">★</span>
+                    <span class="star filled">★</span>
+                    <span class="star filled">★</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-fill" 
+                         data-width="95"
+                         style="background: var(--gradient-1);">
+                    </div>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-header">
+                    <div class="skill-name">
+                        <span class="skill-icon">⚖️</span>
+                        Structure juridique
+                    </div>
+                    <div class="skill-level" 
+                         style="color: var(--accent);">
+                        Solide
+                    </div>
+                </div>
+                <div class="skill-stars">
+                    <span class="star filled">★</span>
+                    <span class="star filled">★</span>
+                    <span class="star filled">★</span>
+                    <span class="star empty">★</span>
+                    <span class="star empty">★</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-fill" 
+                         data-width="65"
+                         style="background: var(--gradient-2);">
+                    </div>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-header">
+                    <div class="skill-name">
+                        <span class="skill-icon">🤖</span>
+                        IA comme outil entrepreneurial
+                    </div>
+                    <div class="skill-level" 
+                         style="color: var(--accent-2);">
+                        Avancé
+                    </div>
+                </div>
+                <div class="skill-stars">
+                    <span class="star filled">★</span>
+                    <span class="star filled">★</span>
+                    <span class="star filled">★</span>
+                    <span class="star filled">★</span>
+                    <span class="star empty">★</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-fill" 
+                         data-width="80"
+                         style="background: var(--gradient-3);">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ============================================
+         CASES SECTION
+    ============================================ -->
+    <section id="cases">
+        <div class="section-header reveal">
+            <div class="section-badge">
+                <i class="fas fa-briefcase"></i>
+                Cas Pratiques
+            </div>
+            <h2 class="section-title">
+                Apprendre des meilleurs<br>
+                <span>et des plus grands</span>
+            </h2>
+            <p class="section-description">
+                Des succès retentissants aux échecs cuisants, 
+                vous analysez les entreprises qui ont 
+                changé le monde — pour ne jamais refaire 
+                les mêmes erreurs.
+            </p>
+        </div>
+
+        <div class="cases-grid reveal">
+            <div class="case-card">
+                <div class="case-quote">"</div>
+                <div class="case-type">🚀 Succès mondial</div>
+                <h3 class="case-title">Airbnb</h3>
+                <p class="case-desc">
+                    Comment Brian Chesky a transformé 
+                    des matelas gonflables dans son salon 
+                    en une entreprise valorisée 
+                    à 75 milliards de dollars.
+                </p>
+                <div class="case-lessons">
+                    <div class="case-lesson">
+                        <i class="fas fa-check case-lesson-icon"></i>
+                        Le problème vécu est la meilleure source d'idée
+                    </div>
+                    <div class="case-lesson">
+                        <i class="fas fa-check case-lesson-icon"></i>
+                        Valider avec 10 clients avant d'investir
+                    </div>
+                    <div class="case-lesson">
+                        <i class="fas fa-check case-lesson-icon"></i>
+                        Renverser un modèle établi = opportunité
+                    </div>
+                </div>
+            </div>
+
+            <div class="case-card">
+                <div class="case-quote">"</div>
+                <div class="case-type">🌍 Impact social</div>
+                <h3 class="case-title">Grameen Bank</h3>
+                <p class="case-desc">
+                    Comment Muhammad Yunus a inventé 
+                    le microcrédit avec 27$ 
+                    et changé la vie de 9 millions 
+                    d'emprunteurs.
+                </p>
+                <div class="case-lessons">
+                    <div class="case-lesson">
+                        <i class="fas fa-check case-lesson-icon"></i>
+                        L'empathie comme source d'innovation
+                    </div>
+                    <div class="case-lesson">
+                        <i class="fas fa-check case-lesson-icon"></i>
+                        Remettre en question les modèles établis
+                    </div>
+                    <div class="case-lesson">
+                        <i class="fas fa-check case-lesson-icon"></i>
+                        Viabilité économique + impact social
+                    </div>
+                </div>
+            </div>
+
+            <div class="case-card">
+                <div class="case-quote">"</div>
+                <div class="case-type">💔 Échec instructif</div>
+                <h3 class="case-title">Kodak</h3>
+                <p class="case-desc">
+                    Comment le leader mondial de la photo 
+                    a inventé l'appareil photo numérique... 
+                    et refusé de le commercialiser 
+                    par peur de la disruption.
+                </p>
+                <div class="case-lessons">
+                    <div class="case-lesson">
+                        <i class="fas fa-check case-lesson-icon"></i>
+                        Refuser l'innovation = disparition assurée
+                    </div>
+                    <div class="case-lesson">
+                        <i class="fas fa-check case-lesson-icon"></i>
+                        L'ennemi de l'entrepreneur : ses propres succès
+                    </div>
+                    <div class="case-lesson">
+                        <i class="fas fa-check case-lesson-icon"></i>
+                        Se disrupter soi-même avant les autres
+                    </div>
+                </div>
+            </div>
+
+            <div class="case-card">
+                <div class="case-quote">"</div>
+                <div class="case-type">📱 Fintech africaine</div>
+                <h3 class="case-title">M-Pesa</h3>
+                <p class="case-desc">
+                    Comment une simple idée de transfert 
+                    d'argent par SMS au Kenya 
+                    est devenue le système 
+                    de paiement mobile le plus avancé du monde.
+                </p>
+                <div class="case-lessons">
+                    <div class="case-lesson">
+                        <i class="fas fa-check case-lesson-icon"></i>
+                        Innovation frugale pour des marchés émergents
+                    </div>
+                    <div class="case-lesson">
+                        <i class="fas fa-check case-lesson-icon"></i>
+                        Adapter la technologie aux besoins locaux
+                    </div>
+                    <div class="case-lesson">
+                        <i class="fas fa-check case-lesson-icon"></i>
+                        L'inclusion financière comme opportunité
+                    </div>
+                </div>
+            </div>
+
+            <div class="case-card">
+                <div class="case-quote">"</div>
+                <div class="case-type">⚡ Pivot magistral</div>
+                <h3 class="case-title">Instagram</h3>
+                <p class="case-desc">
+                    Comment une application de 
+                    géolocalisation qui ne marchait pas 
+                    est devenue le réseau social 
+                    le plus puissant du monde.
+                </p>
+                <div class="case-lessons">
+                    <div class="case-lesson">
+                        <i class="fas fa-check case-lesson-icon"></i>
+                        Écouter les données d'usage, pas ses intuitions
+                    </div>
+                    <div class="case-lesson">
+                        <i class="fas fa-check case-lesson-icon"></i>
+                        Pivoter rapidement quand les signaux parlent
+                    </div>
+                    <div class="case-lesson">
+                        <i class="fas fa-check case-lesson-icon"></i>
+                        La simplicité comme avantage concurrentiel
+                    </div>
+                </div>
+            </div>
+
+            <div class="case-card">
+                <div class="case-quote">"</div>
+                <div class="case-type">⚠️ Fraude & Éthique</div>
+                <h3 class="case-title">Theranos</h3>
+                <p class="case-desc">
+                    Comment Elizabeth Holmes a levé 
+                    900 millions de dollars 
+                    avec une technologie médicale 
+                    qui n'existait pas.
+                </p>
+                <div class="case-lessons">
+                    <div class="case-lesson">
+                        <i class="fas fa-check case-lesson-icon"></i>
+                        L'éthique et la transparence sont non négociables
+                    </div>
+                    <div class="case-lesson">
+                        <i class="fas fa-check case-lesson-icon"></i>
+                        Le storytelling ne remplace pas la réalité
+                    </div>
+                    <div class="case-lesson">
+                        <i class="fas fa-check case-lesson-icon"></i>
+                        Les investisseurs doivent vérifier leurs hypothèses
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ============================================
+         FAQ SECTION
+    ============================================ -->
+    <section id="faq">
+        <div class="section-header reveal" 
+             style="text-align: center; max-width: 600px; 
+                    margin: 0 auto 64px;">
+            <div class="section-badge" 
+                 style="justify-content: center;">
+                <i class="fas fa-question-circle"></i>
+                Questions fréquentes
+            </div>
+            <h2 class="section-title">
+                Tout ce que vous voulez<br>
+                <span>savoir sur ce cours</span>
+            </h2>
+        </div>
+
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question" 
+                     onclick="toggleFaq(this)">
+                    <span class="faq-question-text">
+                        Ce cours est-il adapté aux débutants 
+                        en entrepreneuriat ?
+                    </span>
+                    <div class="faq-icon">+</div>
+                </div>
+                <div class="faq-answer">
+                    Absolument. Le Venture Lab est conçu pour des étudiants 
+                    de 2ème Licence qui n'ont aucune expérience 
+                    entrepreneuriale préalable. Aucun prérequis technique 
+                    n'est nécessaire. Seules la curiosité, 
+                    l'envie d'apprendre et la volonté de travailler 
+                    sont indispensables. Nous partons de zéro 
+                    et nous construisons progressivement 
+                    jusqu'à la soutenance devant jury.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" 
+                     onclick="toggleFaq(this)">
+                    <span class="faq-question-text">
+                        Dois-je avoir une idée d'entreprise 
+                        avant de commencer le cours ?
+                    </span>
+                    <div class="faq-icon">+</div>
+                </div>
+                <div class="faq-answer">
+                    Non — et c'est même préférable de ne pas en avoir. 
+                    Le cours commence précisément par vous apprendre 
+                    à générer, sélectionner et valider des idées. 
+                    Les Modules 3 et 4 (Semestre 1) sont entièrement 
+                    dédiés à ce processus. Si vous avez déjà une idée, 
+                    vous apprendrez à la tester rigoureusement 
+                    et à l'affiner grâce aux outils du cours.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" 
+                     onclick="toggleFaq(this)">
+                    <span class="faq-question-text">
+                        Comment sont formés les groupes de projet ?
+                    </span>
+                    <div class="faq-icon">+</div>
+                </div>
+                <div class="faq-answer">
+                    Les groupes de 4 à 5 étudiants sont constitués 
+                    dès la première semaine du cours. L'enseignant 
+                    encourage la diversité des profils au sein 
+                    de chaque groupe : étudiants de formations 
+                    différentes, personnalités complémentaires, 
+                    compétences variées. Chaque membre du groupe 
+                    reçoit un rôle spécifique (CEO, CMO, CFO, CPO, CCO) 
+                    qui structure sa contribution tout au long du semestre.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" 
+                     onclick="toggleFaq(this)">
+                    <span class="faq-question-text">
+                        Que se passe-t-il si mon groupe 
+                        ne s'entend pas bien ?
+                    </span>
+                    <div class="faq-icon">+</div>
+                </div>
+                <div class="faq-answer">
+                    Gérer les conflits d'équipe est une compétence 
+                    entrepreneuriale fondamentale. Le cours inclut 
+                    des outils de management d'équipe (Module 11) 
+                    et l'enseignant joue un rôle de médiateur 
+                    en cas de difficulté sérieuse. Il est important 
+                    de savoir que les désaccords créatifs 
+                    sont normaux et souvent productifs. 
+                    L'objectif est d'apprendre à les gérer 
+                    de façon constructive — exactement 
+                    comme dans une vraie équipe fondatrice.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" 
+                     onclick="toggleFaq(this)">
+                    <span class="faq-question-text">
+                        Les projets réalisés dans ce cours 
+                        peuvent-ils être déposés comme brevets 
+                        ou lancés comme vraies entreprises ?
+                    </span>
+                    <div class="faq-icon">+</div>
+                </div>
+                <div class="faq-answer">
+                    Oui. Les projets développés dans le Venture Lab 
+                    appartiennent entièrement aux étudiants qui les créent. 
+                    Certains groupes choisissent d'aller plus loin 
+                    après le cours en déposant leur projet auprès 
+                    d'un incubateur universitaire ou en le lançant 
+                    concrètement. Le cours vous donne 
+                    tous les outils nécessaires pour franchir ce pas. 
+                    Le Module 10 (Aspects juridiques) traite 
+                    spécifiquement de la protection 
+                    de la propriété intellectuelle.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" 
+                     onclick="toggleFaq(this)">
+                    <span class="faq-question-text">
+                        Faut-il être fort en mathématiques 
+                        pour la partie financière ?
+                    </span>
+                    <div class="faq-icon">+</div>
+                </div>
+                <div class="faq-answer">
+                    Non. Le Module 8 (Gestion financière) est conçu 
+                    pour des non-spécialistes. Nous partons des bases 
+                    (coûts fixes, coûts variables, prix de revient) 
+                    et progressons jusqu'aux prévisions financières 
+                    sur 3 ans. Des tableaux Excel pré-formatés 
+                    sont fournis pour faciliter les calculs. 
+                    L'objectif n'est pas de former des comptables 
+                    mais de vous donner la capacité de parler 
+                    le langage des chiffres avec un investisseur 
+                    ou un banquier.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" 
+                     onclick="toggleFaq(this)">
+                    <span class="faq-question-text">
+                        Comment fonctionne la soutenance 
+                        devant jury ?
+                    </span>
+                    <div class="faq-icon">+</div>
+                </div>
+                <div class="faq-answer">
+                    La soutenance finale se déroule lors de la semaine 15 
+                    du Semestre 2. Chaque groupe dispose de 15 minutes 
+                    pour présenter son Pitch Deck (10 slides), 
+                    suivies de 10 minutes de questions du jury. 
+                    Le jury est composé de l'enseignant du cours, 
+                    d'un ou plusieurs professionnels invités 
+                    (entrepreneur, investisseur, représentant d'incubateur) 
+                    et parfois d'un représentant de l'administration. 
+                    Toute la classe assiste aux soutenances, 
+                    ce qui crée une atmosphère stimulante 
+                    et professionnelle.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" 
+                     onclick="toggleFaq(this)">
+                    <span class="faq-question-text">
+                        L'IA est-elle autorisée pour réaliser 
+                        les devoirs ?
+                    </span>
+                    <div class="faq-icon">+</div>
+                </div>
+                <div class="faq-answer">
+                    Oui — et c'est même encouragé. L'utilisation 
+                    de l'IA (ChatGPT, Canva AI, etc.) comme outil 
+                    de travail est intégrée au programme. 
+                    Apprendre à utiliser l'IA de façon pertinente 
+                    et critique est une compétence entrepreneuriale 
+                    à part entière aujourd'hui. La règle est simple : 
+                    vous pouvez utiliser l'IA comme outil, 
+                    mais vous devez comprendre, vérifier 
+                    et assumer tout ce que vous produisez. 
+                    Copier-coller sans réfléchir n'est ni toléré 
+                    ni utile pour votre apprentissage.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ============================================
+         CTA SECTION
+    ============================================ -->
+    <section id="cta">
+        <div class="cta-container reveal">
+            <div class="cta-content">
+                <span class="cta-emoji">🚀</span>
+                <h2 class="cta-title">
+                    Prêt à rejoindre<br>
+                    <span class="text-gradient">le Venture Lab ?</span>
+                </h2>
+                <p class="cta-desc">
+                    Parce que les plus grandes entreprises 
+                    ont toutes commencé par une idée 
+                    et quelqu'un qui a osé.
+                    <strong>Serez-vous le prochain ?</strong>
+                </p>
+
+                <div class="cta-actions">
+                    <a href="#curriculum" class="btn-primary">
+                        <i class="fas fa-rocket"></i>
+                        Voir le programme complet
+                    </a>
+                    <a href="#deliverables" class="btn-secondary">
+                        <i class="fas fa-list-check"></i>
+                        Voir les livrables
+                    </a>
+                </div>
+
+                <div class="cta-features">
+                    <div class="cta-feature">
+                        <i class="fas fa-check cta-feature-icon"></i>
+                        2 semestres complets
+                    </div>
+                    <div class="cta-feature">
+                        <i class="fas fa-check cta-feature-icon"></i>
+                        100% pratique
+                    </div>
+                    <div class="cta-feature">
+                        <i class="fas fa-check cta-feature-icon"></i>
+                        Jury professionnel
+                    </div>
+                    <div class="cta-feature">
+                        <i class="fas fa-check cta-feature-icon"></i>
+                        IA intégrée
+                    </div>
+                    <div class="cta-feature">
+                        <i class="fas fa-check cta-feature-icon"></i>
+                        Business Plan réel
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER
+    ============================================ -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <a href="#hero" class="nav-logo">
+                    <div class="nav-logo-icon">🚀</div>
+                    <div class="nav-logo-text">
+                        <span class="nav-logo-title">Venture Lab</span>
+                        <span class="nav-logo-subtitle">
+                            L'École des Entrepreneurs
+                        </span>
+                    </div>
+                </a>
+                <p class="footer-brand-desc">
+                    Le programme entrepreneurial complet 
+                    pour transformer votre idée en entreprise. 
+                    Méthodes · Outils · Impact.
+                </p>
+                <div class="footer-social">
+                    <a href="#" class="social-btn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="social-btn">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="social-btn">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-btn">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="footer-title">Programme</h4>
+                <ul class="footer-links">
+                    <li><a href="#curriculum">Semestre 1</a></li>
+                    <li><a href="#curriculum">Semestre 2</a></li>
+                    <li><a href="#deliverables">Livrables</a></li>
+                    <li><a href="#skills">Compétences</a></li>
+                    <li><a href="#tools">Outils</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="footer-title">Ressources</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Bibliographie</a></li>
+                    <li><a href="#">Glossaire</a></li>
+                    <li><a href="#">Templates BMC</a></li>
+                    <li><a href="#">Guide Pitch Deck</a></li>
+                    <li><a href="#">Exemples Business Plan</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="footer-title">À propos</h4>
+                <ul class="footer-links">
+                    <li><a href="#why">Notre pédagogie</a></li>
+                    <li><a href="#cases">Cas pratiques</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#">Syllabus officiel</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span class="footer-copy">
+                © 2025 Venture Lab — L'École des Entrepreneurs. 
+                Tous droits réservés.
+            </span>
+            <span class="footer-love">
+                Fait avec <span>♥</span> pour les entrepreneurs 
+                de demain
+            </span>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <a href="#hero" class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span class="toast-icon">🎉</span>
+        <div>
+            <div style="font-weight:600;font-size:14px">
+                Bienvenue dans le Venture Lab !
+            </div>
+            <div style="font-size:12px;color:var(--gray-3);margin-top:2px">
+                Votre aventure entrepreneuriale commence ici.
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         JAVASCRIPT
+    ============================================ -->
+    <script>
+        // ==========================================
+        // NAVBAR SCROLL
+        // ==========================================
+        const navbar = document.getElementById('navbar');
+        const progressBar = document.getElementById('progressBar');
+        const backToTop = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight 
+                              - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            
+            // Navbar
+            if (scrollTop > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            
+            // Progress bar
+            progressBar.style.width = scrollPercent + '%';
+            
+            // Back to top
+            if (scrollTop > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        // ==========================================
+        // MOBILE MENU
+        // ==========================================
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('open');
+            document.body.style.overflow = 
+                menu.classList.contains('open') ? 'hidden' : '';
+        }
+
+        // ==========================================
+        // TABS
+        // ==========================================
+        function switchTab(semester) {
+            // Update buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Update content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById('tab-' + semester)
+                    .classList.add('active');
+        }
+
+        // ==========================================
+        // MODULE ACCORDION
+        // ==========================================
+        function toggleModule(card) {
+            const isExpanded = card.classList.contains('expanded');
+            
+            // Close all modules
+            document.querySelectorAll('.module-card').forEach(c => {
+                c.classList.remove('expanded');
+            });
+            
+            // Open clicked if it was closed
+            if (!isExpanded) {
+                card.classList.add('expanded');
+            }
+        }
+
+        // ==========================================
+        // FAQ ACCORDION
+        // ==========================================
+        function toggleFaq(question) {
+            const item = question.parentElement;
+            const isOpen = item.classList.contains('open');
+            
+            // Close all
+            document.querySelectorAll('.faq-item').forEach(i => {
+                i.classList.remove('open');
+            });
+            
+            // Open clicked if closed
+            if (!isOpen) {
+                item.classList.add('open');
+            }
+        }
+
+        // ==========================================
+        // SCROLL REVEAL
+        // ==========================================
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('revealed');
+                    }, index * 100);
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // ==========================================
+        // COUNTER ANIMATION
+        // ==========================================
+        const counters = document.querySelectorAll('.counter');
+        
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(
+                        entry.target.getAttribute('data-target')
+                    );
+                    animateCounter(entry.target, target);
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        counters.forEach(counter => counterObserver.observe(counter));
+
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(current);
+            }, 30);
+        }
+
+        // ==========================================
+        // SKILL BARS ANIMATION
+        // ==========================================
+        const skillFills = document.querySelectorAll('.skill-fill');
+        
+        const skillObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const width = entry.target.getAttribute('data-width');
+                    entry.target.style.width = width + '%';
+                    skillObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.3 });
+
+        skillFills.forEach(fill => skillObserver.observe(fill));
+
+        // ==========================================
+        // TOAST NOTIFICATION
+        // ==========================================
+        setTimeout(() => {
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+        }, 2000);
+
+        // ==========================================
+        // SMOOTH SCROLL
+        // ==========================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const target = document.querySelector(
+                    this.getAttribute('href')
+                );
+                if (target) {
+                    e.preventDefault();
+                    const offset = 90;
+                    const targetPosition = 
+                        target.getBoundingClientRect().top 
+                        + window.scrollY - offset;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ==========================================
+        // KEYBOARD NAVIGATION
+        // ==========================================
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const menu = document.getElementById('mobileMenu');
+                if (menu.classList.contains('open')) {
+                    toggleMobileMenu();
+                }
+                document.querySelectorAll('.faq-item.open').forEach(item => {
+                    item.classList.remove('open');
+                });
+                document.querySelectorAll('.module-card.expanded')
+                        .forEach(card => {
+                    card.classList.remove('expanded');
+                });
+            }
+        });
+
+        // ==========================================
+        // ACTIVE NAV LINK ON SCROLL
+        // ==========================================
+        const sections = document.querySelectorAll('section[id]');
+        
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 120;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.style.color = '';
+                if (link.getAttribute('href') === '#' + current) {
+                    link.style.color = 'var(--primary-light)';
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
